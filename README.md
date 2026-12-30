@@ -22,6 +22,15 @@ En `docs/cantera/` está la app de gestión de la cantera: jugadores, equipos, a
 - Los datos se guardan en cada dispositivo. Para pasarlos de uno a otro: **Ajustes > Copia de seguridad > Exportar datos** y, en el otro, **Importar datos**.
 - Al cambiar algo, sube el número de versión en `docs/cantera/sw.js`.
 
+## Métricas de jugadores
+
+Abre un clip, pulsa **Métricas** y marca 4 puntos del campo en un momento en que se vean bien las líneas. La cámara puede moverse. La app busca a los jugadores, los sigue y calcula distancia, velocidad máxima y media, sprints, metros por zona de velocidad, mapa de calor, distancia al rival más cercano y posición media. Los datos se pueden mostrar sobre el vídeo, exportar con el clip, bajar en una tabla o pasar a la pizarra.
+
+- Son medidas aproximadas a partir de la imagen, no de GPS.
+- Todo se calcula en el dispositivo. La primera vez se descargan 16 MB.
+- Clips de hasta 2 minutos.
+- El detector tiene licencia AGPL-3.0: lee `docs/ia/LICENCIAS.md` antes de vender la app o cerrar su código.
+
 ## Carpetas
 
 - `docs/cantera/`: la app de gestión de la cantera (un solo HTML).

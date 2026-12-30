@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Editor de vídeo táctico</title>
-<meta name="claude:search" content="Editor de vídeo para análisis deportivo en español. Se inserta un partido, se marcan clips por categorías, se dibujan flechas y círculos sobre la imagen, se usa una pizarra táctica con fichas y formaciones y se exportan los clips o una presentación. Pantalla de edición con vídeo a la izquierda y categorías y clips a la derecha. También: videoanálisis, telestrator, etiquetado de jugadas, pizarra de entrenador.">
+<meta name="claude:search" content="Editor de vídeo para análisis deportivo en español. Se inserta un partido, se marcan clips por categorías, se dibujan flechas y círculos sobre la imagen, se miden distancia, velocidad y sprints de cada jugador en un clip, se usa una pizarra táctica con fichas y formaciones y se exportan los clips o una presentación. Pantalla de edición con vídeo a la izquierda y categorías y clips a la derecha. También: videoanálisis, telestrator, etiquetado de jugadas, pizarra de entrenador.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#12291f">
 <link rel="manifest" href="manifest.webmanifest">
@@ -39,7 +39,7 @@
     <div id="vids" class="scroll" hidden></div>
     <div id="drawbar" hidden></div>
     <div id="stage">
-      <div id="frame"><video id="vid" playsinline preload="auto"></video><canvas id="ov"></canvas></div>
+      <div id="frame"><video id="vid" playsinline preload="auto"></video><canvas id="mxv" class="off"></canvas><canvas id="ov"></canvas></div>
       <div id="empty">
         <svg viewBox="0 0 640 360" aria-hidden="true" id="emptyArt"></svg>
         <div class="box"><h2>Inserta el vídeo del partido</h2>
@@ -63,6 +63,7 @@
         <input id="cName" type="text" aria-label="Nombre del clip" placeholder="Nombre del clip"><select id="cCat" aria-label="Categoría del clip"></select>
         <span class="trim"><button id="bIn" title="El clip empieza en el punto actual">Empieza aquí</button><button id="bOut" title="El clip termina en el punto actual">Termina aquí</button></span>
         <button id="bDraw" class="p" data-i="pen">Dibujar</button>
+        <button id="bMx" data-i="run">Métricas</button>
         <button id="bLoop" data-i="loop" aria-pressed="false">Repetir</button>
         <button id="bBack" data-i="close">Salir del clip</button>
       </div>
@@ -70,6 +71,7 @@
     </div>
   </section>
   <aside id="side">
+    <section id="pMx" hidden></section>
     <section id="pCat">
       <div class="hd2"><h2>Categorías</h2><button id="bCatAdd" data-i="plus">Añadir</button></div>
       <div class="seg" id="mode" role="radiogroup" aria-label="Cómo se crean los clips"><button data-m="auto" role="radio">Automático</button><button data-m="manual" role="radio">Manual</button></div>
@@ -93,6 +95,8 @@
 <input type="file" id="fVid" accept="video/*,.mkv,.mp4,.mov,.webm" multiple hidden><input type="file" id="fRel" accept="video/*,.mkv" hidden><input type="file" id="fImg" accept="image/*" hidden><input type="file" id="fProj" accept=".json,application/json" hidden>
 <script src="draw.js"></script>
 <script src="export.js"></script>
+<script src="metrics-core.js"></script>
+<script src="metrics.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

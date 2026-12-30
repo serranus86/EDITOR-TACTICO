@@ -7,12 +7,12 @@ const IC = {
   undo: 'M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4', redo: 'M16 5l4 4-4 4M20 9H10a5 5 0 0 0 0 10h4', play: 'M7 4.5v15l12-7.5z', pause: 'M8 5v14M16 5v14', stop: 'M6 6h12v12H6z', prevf: 'M17 5v14l-9-7zM6 5v14', nextf: 'M7 5v14l9-7zM18 5v14',
   pen: 'M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4', loop: 'M5 12V9a3 3 0 0 1 3-3h11M16 3l3 3-3 3M19 12v3a3 3 0 0 1-3 3H5M8 21l-3-3 3-3', close: 'M6 6l12 12M18 6L6 18', plus: 'M12 5v14M5 12h14', export: 'M12 15V4M7.5 8.5L12 4l4.5 4.5M4 14v6h16v-6',
   sel: 'M6 3l13 9-6 1.2L10 20z', line: 'M5 19L19 5', arrow: 'M5 19L18 6M10 5.5h8.5V14', curve: 'M4 18C6 8 12 6 19 8M14.5 4L19.5 8l-4 5', oval: 'M12 6c5 0 9 2.5 9 6s-4 6-9 6-9-2.5-9-6 4-6 9-6', rect: 'M4 6h16v12H4z', text: 'M5 7V5h14v2M12 5v14M9 19h6', token: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M10.5 9.5L12.5 8v8',
-  ball: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 9l3 2.2-1.2 3.4h-3.6L9 11.2z', cone: 'M12 4l6 15H6zM3.5 19h17M9 12.5h6', erase: 'M9 19l-5-5L14 4l6 6-9 9zM9 9l6 6M9 19h11', dash: 'M3 12h4M10 12h4M17 12h4', fill: 'M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14M8 14l6-7M10 17l7-7', copy: 'M8 8h12v12H8zM4 16V4h12', share: 'M12 14V3M8 7l4-4 4 4M6 11H5v10h14V11h-1', check: 'M5 12.5l4.5 4.5L19 7'
+  ball: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 9l3 2.2-1.2 3.4h-3.6L9 11.2z', cone: 'M12 4l6 15H6zM3.5 19h17M9 12.5h6', erase: 'M9 19l-5-5L14 4l6 6-9 9zM9 9l6 6M9 19h11', dash: 'M3 12h4M10 12h4M17 12h4', fill: 'M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14M8 14l6-7M10 17l7-7', copy: 'M8 8h12v12H8zM4 16V4h12', share: 'M12 14V3M8 7l4-4 4 4M6 11H5v10h14V11h-1', check: 'M5 12.5l4.5 4.5L19 7', run: 'M4 20V12M9.500 20V7M15 20v-9M20.500 20V4'
 };
 const icon = n => { const s = doc.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = doc.createElementNS(s.namespaceURI, 'path'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', IC[n]); s.append(p); return s; };
 const h = (tag, props = {}, ...kids) => {
   const e = doc.createElement(tag);
-  for (const k in props) { const v = props[k]; if (v == null || v === false) continue; if (k === 'i') e.prepend(icon(v)); else if (k === 'style') for (const s in v) e.style.setProperty(s, v[s]); else if (k.startsWith('on') || k in e && !k.startsWith('aria')) e[k] = v; else e.setAttribute(k, v); }
+  for (const k in props) { const v = props[k]; if (v == null || v === false) continue; if (k === 'i') e.prepend(icon(v)); else if (k === 'style') for (const s in v) e.style.setProperty(s, v[s]); else if (k.startsWith('on') || k in e && k !== 'list' && !k.startsWith('aria')) e[k] = v; else e.setAttribute(k, v); }
   e.append(...kids.flat().filter(x => x != null && x !== false)); return e;
 };
 const put = (e, ...k) => e.replaceChildren(...k.flat().filter(x => x != null && x !== false));
@@ -141,6 +141,7 @@ function tick() {
   $('time').textContent = clip ? `${fmt(t - clip.in, 1)} / ${fmt(clip.out - clip.in, 1)}` : `${fmt(t, 1)} / ${fmt(cur.dur)}`;
   const [a, b] = rng; $('tlHead').style.left = clamp((t - a) / (b - a), 0, 1) * 100 + '%';
   if (open.cat) paintOpen();
+  mx.paint(clip);
   if (clip && !scene) {
     if (!vid.paused) {
       const s = clip.scenes.find(s => s.freeze && s.shapes.length && s.t > prevT && s.t <= t);
@@ -224,9 +225,9 @@ function clipsUI() {
 function delClip(c) { const i = S.clips.indexOf(c); if (c === clip) leaveClip(); S.clips.splice(i, 1); save(); clipsUI(); timeline(); toast(`${c.name} borrado`, ['Deshacer', () => { S.clips.splice(i, 0, c); save(); clipsUI(); timeline(); }], 6000); }
 async function openClip(c, auto) {
   if (live) return toast('Podrás ver el clip al terminar el directo.');
-  if (cur?.id !== c.vid) await openVideo(c.vid); closeScene(); pause(); clip = c; ovKey = null; if (blobs.has(cur.id)) seek(c.in); ui(); if (innerWidth <= 860) $('left').scrollIntoView({ block: 'start' }); if (auto) play();
+  if (cur?.id !== c.vid) await openVideo(c.vid); closeScene(); mx.close(); pause(); clip = c; ovKey = null; if (blobs.has(cur.id)) seek(c.in); ui(); if (innerWidth <= 860) $('left').scrollIntoView({ block: 'start' }); if (auto) play();
 }
-function leaveClip(quiet) { closeScene(); pause(); clip = null; ovKey = null; ed.shapes = []; ed.draw(); if (!quiet) ui(); }
+function leaveClip(quiet) { mx.close(); closeScene(); pause(); clip = null; ovKey = null; ed.shapes = []; ed.draw(); if (!quiet) ui(); }
 $('bBack').onclick = () => leaveClip(); $('bLoop').onclick = () => { loop = !loop; $('bLoop').setAttribute('aria-pressed', loop); };
 $('cName').oninput = e => { clip.name = e.target.value; save(); clipsUI(); }; $('cCat').onchange = e => { clip.cat = e.target.value; save(); ui(); };
 
@@ -250,7 +251,9 @@ function drawbar(el, E, extra) {
   el.scrollLeft = sx;
 }
 const ed = new Draw.Editor($('ov'), { on: false, ask: askShape, change: sel => { if (scene && !sel) { scene.shapes = ed.shapes; save(); scenesUI(); } } });
-function openScene(s) { pause(); scene = s; ovKey = null; vid.currentTime = s.t; ed.on = true; ed.h = 1000 * cur.h / cur.w; if (ed.tool.k === 'sel' && !s.shapes.length) ed.tool.k = 'arrow'; ed.set(s.shapes); $('ov').className = ''; $('drawbar').hidden = false; drawbar($('drawbar'), ed); applyAdj(); scenesUI(); $('bDraw').lastChild.textContent = 'Terminar dibujo'; }
+function openScene(s) { mx.close(); pause(); scene = s; ovKey = null; vid.currentTime = s.t; ed.on = true; ed.h = 1000 * cur.h / cur.w; if (ed.tool.k === 'sel' && !s.shapes.length) ed.tool.k = 'arrow'; ed.set(s.shapes); $('ov').className = ''; $('drawbar').hidden = false; drawbar($('drawbar'), ed); applyAdj(); scenesUI(); $('bDraw').lastChild.textContent = 'Terminar dibujo'; }
+const mx = Metrics.ui({ $, h, put, fld, ck, modal, confirmBox, toast, fmt, fsafe, vid, save, seek, pause, saveFile, stop: () => { closeScene(); pause(); }, adj: () => adjT(), blob: c => blobs.get(c.vid), clips: () => S.clips, addBoard: b => { const n = { ...newBoard(), ...b }; S.boards.push(n); save(); bd = n; showBoard(true); } });
+$('bMx').onclick = () => mx.on ? mx.close() : clip && blobs.has(cur.id) && mx.open(clip);
 function closeScene() { if (!scene) return; const s = scene; scene = null; if (!s.shapes.length && clip) clip.scenes = clip.scenes.filter(x => x !== s); ed.on = false; ed.sel = -1; ovKey = null; $('ov').className = 'off'; $('drawbar').hidden = true; $('bDraw').lastChild.textContent = 'Dibujar'; prevT = vid.currentTime; save(); applyAdj(); scenesUI(); timeline(); clipsUI(); }
 function drawHere() { if (!clip || !blobs.has(cur.id)) return; if (scene) return closeScene(); pause(); const t = clamp(vid.currentTime, clip.in, clip.out - .04); let s = clip.scenes.find(s => Math.abs(s.t - t) < .06); if (!s) { s = { id: uid(), t, dur: 3, freeze: true, shapes: [] }; clip.scenes.push(s); clip.scenes.sort((a, b) => a.t - b.t); } openScene(s); }
 $('bDraw').onclick = drawHere;
@@ -324,7 +327,7 @@ async function shareFile(b, name) { if (window.AndroidHost) return androidSave(b
 
 /* ---------- Exportar ---------- */
 async function exportBox(only) {
-  closeScene(); pause(); const E = S.exp, pickd = new Set((only ? [only] : shown()).filter(c => blobs.has(c.vid)).map(c => c.id)), bpick = new Set(S.boards.map(b => b.id)); let busy = false, ctl;
+  mx.close(); closeScene(); pause(); const E = S.exp, pickd = new Set((only ? [only] : shown()).filter(c => blobs.has(c.vid)).map(c => c.id)), bpick = new Set(S.boards.map(b => b.id)); let busy = false, ctl;
   const list = h('div', { className: 'list' }), quick = h('div', { className: 'row' }), body = h('div', { style: { display: 'grid', gap: '16px' } }), go = h('button', { type: 'button', className: 'p', i: 'export', onclick: () => run() }, 'Exportar'), close = h('button', { type: 'button', onclick: () => fin() }, 'Cancelar'); let fin;
   const all = [...S.clips].sort((a, b) => S.cats.findIndex(c => c.id === a.cat) - S.cats.findIndex(c => c.id === b.cat) || a.in - b.in);
   const drawList = () => {
@@ -360,7 +363,7 @@ async function build(clips, bs, E, signal, prog) {
   await doc.fonts.load('700 20px "Barlow Condensed"'); const crest = await imgOf(S.cfg.crest || CREST).catch(() => null), wm = E.mark ? crest : null, F = Film.FPS, cardO = { bg: S.cfg.base, accent: S.cfg.accent, crest };
   const cost = c => Film.framesOf(c).length; let total = clips.reduce((a, c) => a + cost(c), 0), done = 0, what = ''; const tick = () => { done++; if (done % 6 === 0) prog(Math.min(.99, done / total), what); }, O = { signal, tick };
   const cats = E.order === 'cat' ? S.cats.filter(k => clips.some(c => c.cat === k.id)) : [null], of = k => k ? clips.filter(c => c.cat === k.id) : clips, orphans = E.order === 'cat' ? clips.filter(c => !S.cats.some(k => k.id === c.cat)) : [];
-  const one = async c => { const v = V(c.vid), r = Math.min(E.res / Math.min(v.w, v.h), 1.0001 * Math.max(1, E.res / Math.min(v.w, v.h))), m = new Film.Maker(v.w * r, v.h * r, O); what = c.name; try { await m.start(); await m.clip(c, blobs.get(c.vid), { label: E.label, cat: C(c.cat), crest: wm }); return { blob: await m.finish(), ext: m.ext, cover: m.cover, w: m.W, h: m.H }; } catch (e) { await m.abort(); throw e; } };
+  const one = async c => { const v = V(c.vid), r = Math.min(E.res / Math.min(v.w, v.h), 1.0001 * Math.max(1, E.res / Math.min(v.w, v.h))), m = new Film.Maker(v.w * r, v.h * r, O); what = c.name; try { await m.start(); await m.clip(c, blobs.get(c.vid), { label: E.label, cat: C(c.cat), crest: wm, over: (x, k, t, f) => Metrics.overlay(x, k.mx, t, f) }); return { blob: await m.finish(), ext: m.ext, cover: m.cover, w: m.W, h: m.H }; } catch (e) { await m.abort(); throw e; } };
   if (E.fmt === 'clips') { const out = [], seen = {}; for (const c of clips) { const r = await one(c); let n = fsafe(`${C(c.cat).name} - ${c.name}`.replace(new RegExp('^(.+) - \\1'), '$1')); seen[n] = (seen[n] || 0) + 1; if (seen[n] > 1) n += ` (${seen[n]})`; out.push({ name: `${n}.${r.ext}`, blob: r.blob }); } return out; }
   const title = E.title.trim() || S.cfg.name, sepOn = E.sep && E.order === 'cat';
   const boardOn = (b, name) => (x, W, H) => { x.fillStyle = S.cfg.base; x.fillRect(0, 0, W, H); const k = boardCanvas(b, 1920), top = name ? H * .1 : H * .03, s = Math.min(W * .94 / k.width, (H * .97 - top) / k.height); x.drawImage(k, (W - k.width * s) / 2, top, k.width * s, k.height * s); if (name) { x.fillStyle = Draw.ink(S.cfg.base); x.font = `700 ${H * .055}px "Barlow Condensed",sans-serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(name, W / 2, H * .052, W * .9); } };
@@ -368,8 +371,8 @@ async function build(clips, bs, E, signal, prog) {
     total += (E.cover ? E.coverS * F : 0) + (sepOn ? cats.length * E.sepS * F : 0) + bs.length * E.boardS * F; const m = new Film.Maker(E.res * 16 / 9, E.res, O);
     try { await m.start(); what = 'Portada'; if (E.cover) await m.still((x, W, H) => Film.card(x, W, H, { ...cardO, title, sub: E.sub.trim() }), E.coverS);
       for (const b of bs) { what = b.name; await m.still(boardOn(b, b.name), E.boardS); }
-      for (const k of cats) { if (sepOn && k) { what = k.name; const n = of(k).length; await m.still((x, W, H) => Film.card(x, W, H, { ...cardO, accent: k.color, title: k.name, sub: `${n} ${n === 1 ? 'clip' : 'clips'}` }), E.sepS); } for (const c of of(k)) { what = c.name; await m.clip(c, blobs.get(c.vid), { label: E.label, cat: C(c.cat), crest: wm }); } }
-      for (const c of orphans) await m.clip(c, blobs.get(c.vid), { label: E.label, cat: C(c.cat), crest: wm });
+      for (const k of cats) { if (sepOn && k) { what = k.name; const n = of(k).length; await m.still((x, W, H) => Film.card(x, W, H, { ...cardO, accent: k.color, title: k.name, sub: `${n} ${n === 1 ? 'clip' : 'clips'}` }), E.sepS); } for (const c of of(k)) { what = c.name; await m.clip(c, blobs.get(c.vid), { label: E.label, cat: C(c.cat), crest: wm, over: (x, k, t, f) => Metrics.overlay(x, k.mx, t, f) }); } }
+      for (const c of orphans) await m.clip(c, blobs.get(c.vid), { label: E.label, cat: C(c.cat), crest: wm, over: (x, k, t, f) => Metrics.overlay(x, k.mx, t, f) });
       return [{ name: `${fsafe(title)}.${m.ext}`, blob: await m.finish() }]; } catch (e) { await m.abort(); throw e; }
   }
   const P = new (await Film.load('lib/pptxgen.bundle.js', 'PptxGenJS'))(); P.layout = 'LAYOUT_WIDE'; P.title = title; const X = 13.333, Y = 7.5, hex = c => c.slice(1).toUpperCase(), im = f => { const c = h('canvas', { width: 1600, height: 900 }); f(c.getContext('2d'), 1600, 900); return c.toDataURL('image/jpeg', .9); }, full = d => P.addSlide().addImage({ data: d, x: 0, y: 0, w: X, h: Y });

@@ -1,0 +1,4 @@
+# Licencias de esta carpeta
+
+- `jugadores.onnx.gz.bin`: detector de jugadores, portero, árbitro y balón de [matchvision](https://github.com/TijaniBouj/football-broadcast-game-state-reconstruction) (modelo YOLO11n), convertido a ONNX (entrada 960×544) y comprimido con gzip. El código de ese proyecto es MIT, pero el modelo se entrenó con [Ultralytics](https://github.com/ultralytics/ultralytics), que usa la licencia [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html), y con datos de [SoccerNet](https://www.soccer-net.org/), que tienen sus propias condiciones de uso. Si distribuyes la app con este modelo, su código tiene que seguir siendo público. Para un producto cerrado o de pago hace falta una licencia comercial de Ultralytics y revisar las condiciones de SoccerNet, u otro modelo.
+- `ort.mjs` y `ort.wasm.gz.bin`: [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) 1.31.1, licencia MIT, copyright (c) Microsoft Corporation.

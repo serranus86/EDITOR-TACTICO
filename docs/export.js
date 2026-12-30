@@ -55,7 +55,7 @@ const Film = (() => {
     ctx.drawImage(img, dx, dy, dw, dh);
     if (b > 1) { ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = Math.min(1, b - 1); ctx.drawImage(img, dx, dy, dw, dh); }
     if (b < 1) { ctx.fillStyle = '#000'; ctx.globalAlpha = 1 - b; ctx.fillRect(x, y, w, h); }
-    ctx.restore(); return { x, y, w, h };
+    ctx.restore(); return { x, y, w, h, im: { x: dx, y: dy, w: dw, h: dh } };
   }
 
   const fit = (ctx, text, px, max, weight = 700) => { do { ctx.font = `${weight} ${px}px "Barlow Condensed",sans-serif`; px *= .94; } while (ctx.measureText(text).width > max && px > 8); };
@@ -131,6 +131,7 @@ const Film = (() => {
           this.ctx.fillStyle = '#000'; this.ctx.fillRect(0, 0, this.W, this.H);
           const box = last ? paint(this.ctx, last, iw, ih, this.W, this.H, c.adj) : { x: 0, y: 0, w: this.W, h: this.H };
           const v = Draw.view(box.w / Draw.W, false, box.x, box.y);
+          if (o.over && last) { this.ctx.save(); this.ctx.beginPath(); this.ctx.rect(box.x, box.y, box.w, box.h); this.ctx.clip(); o.over(this.ctx, c, p.t, box.im); this.ctx.restore(); }
           p.sc.forEach(s => Draw.all(this.ctx, s.shapes, v));
           if (o.label) label(this.ctx, box, o.cat, c.name);
           if (o.crest) { const z = box.h * .11; this.ctx.globalAlpha = .92; crestAt(this.ctx, o.crest, box.x + box.w - z * 1.25, box.y + z * .25, z); this.ctx.globalAlpha = 1; }
