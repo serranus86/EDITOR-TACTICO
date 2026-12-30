@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Editor de vídeo táctico</title>
+<meta name="claude:search" content="Editor de vídeo para análisis deportivo en español. Se inserta un partido, se marcan clips por categorías, se dibujan flechas y círculos sobre la imagen, se usa una pizarra táctica con fichas y formaciones y se exportan los clips o una presentación. Pantalla de edición con vídeo a la izquierda y categorías y clips a la derecha. También: videoanálisis, telestrator, etiquetado de jugadas, pizarra de entrenador.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12291f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="top">
+  <button id="crest" title="Cambiar nombre, escudo y colores"><img id="crestImg" alt="Escudo"></button>
+  <h1 id="appName">Editor de vídeo táctico</h1>
+  <span class="gap"></span>
+  <button id="bProj" class="q" data-i="folder">Proyecto</button>
+  <button id="bCfg" class="q" data-i="gear">Personalizar</button>
+  <button id="bInst" class="q" data-i="install">Instalar</button>
+</header>
+<nav id="tools" aria-label="Herramientas">
+  <div class="main4">
+    <button id="bAdd" data-i="film">Insertar vídeo</button>
+    <button id="bDel" data-i="trash">Borrar vídeo</button>
+    <button id="bLive" data-i="rec">Clips en directo</button>
+    <button id="bBoard" data-i="board">Pizarra táctica</button>
+  </div>
+  <div id="adj" hidden>
+    <label>Volumen <output id="oVol"></output><input type="range" id="rVol" min="0" max="2" step=".05"></label>
+    <label>Velocidad <output id="oSpeed"></output><input type="range" id="rSpeed" min="0" max="8" step="1"></label>
+    <label>Aumentar imagen <output id="oZoom"></output><input type="range" id="rZoom" min="1" max="4" step=".05"></label>
+    <label>Brillo <output id="oBright"></output><input type="range" id="rBright" min=".5" max="1.8" step=".05"></label>
+    <button id="bAdj0" class="q" data-i="undo" title="Volver a los valores originales">Restablecer</button>
+  </div>
+</nav>
+<main id="edit">
+  <section id="left">
+    <div id="vids" class="scroll" hidden></div>
+    <div id="drawbar" hidden></div>
+    <div id="stage">
+      <div id="frame"><video id="vid" playsinline preload="auto"></video><canvas id="ov"></canvas></div>
+      <div id="empty">
+        <svg viewBox="0 0 640 360" aria-hidden="true" id="emptyArt"></svg>
+        <div class="box"><h2>Inserta el vídeo del partido</h2>
+          <p>También puedes arrastrarlo aquí. El vídeo se queda en tu dispositivo, no se sube a ningún sitio.</p>
+          <div class="row"><button id="bAdd2" class="p" data-i="film">Insertar vídeo</button><button id="bDemo" data-i="play">Probar con un ejemplo</button></div></div>
+      </div>
+      <div id="relink" hidden><div class="box"><h2>Falta el archivo de vídeo</h2><p id="relinkName"></p><button id="bRelink" class="p" data-i="film">Elegir el archivo</button></div></div>
+      <div id="liveHud" hidden><span class="dot"></span><b id="liveT">0:00</b><button id="bStop" class="p" data-i="stop">Terminar</button></div>
+    </div>
+    <div id="ctl" hidden>
+      <div class="row" id="transport">
+        <button data-seek="-5" title="Atrás 5 segundos">−5 s</button><button data-seek="-1" title="Atrás 1 segundo">−1 s</button>
+        <button id="bPrev" data-i="prevf" class="i" title="Fotograma anterior"></button>
+        <button id="bPlay" class="p i" data-i="play" title="Reproducir o pausar (espacio)"></button>
+        <button id="bNext" data-i="nextf" class="i" title="Fotograma siguiente"></button>
+        <button data-seek="1" title="Adelante 1 segundo">+1 s</button><button data-seek="5" title="Adelante 5 segundos">+5 s</button>
+        <span id="time">0:00.0</span>
+      </div>
+      <div id="tl" role="slider" tabindex="0" aria-label="Línea de tiempo"><div id="tlMarks"></div><div id="tlIn" class="hd" hidden></div><div id="tlOut" class="hd" hidden></div><div id="tlHead"></div></div>
+      <div id="clipbar" hidden>
+        <input id="cName" type="text" aria-label="Nombre del clip" placeholder="Nombre del clip"><select id="cCat" aria-label="Categoría del clip"></select>
+        <span class="trim"><button id="bIn" title="El clip empieza en el punto actual">Empieza aquí</button><button id="bOut" title="El clip termina en el punto actual">Termina aquí</button></span>
+        <button id="bDraw" class="p" data-i="pen">Dibujar</button>
+        <button id="bLoop" data-i="loop" aria-pressed="false">Repetir</button>
+        <button id="bBack" data-i="close">Salir del clip</button>
+      </div>
+      <div id="scenes" hidden></div>
+    </div>
+  </section>
+  <aside id="side">
+    <section id="pCat">
+      <div class="hd2"><h2>Categorías</h2><button id="bCatAdd" data-i="plus">Añadir</button></div>
+      <div class="seg" id="mode" role="radiogroup" aria-label="Cómo se crean los clips"><button data-m="auto" role="radio">Automático</button><button data-m="manual" role="radio">Manual</button></div>
+      <p id="modeHint" class="hint"></p>
+      <div class="secs" id="secs"><label>Segundos atrás <span class="step"><button data-st="pre,-1">−</button><input id="iPre" type="number" min="0" max="120" inputmode="numeric"><button data-st="pre,1">+</button></span></label>
+        <label>Segundos adelante <span class="step"><button data-st="post,-1">−</button><input id="iPost" type="number" min="0" max="120" inputmode="numeric"><button data-st="post,1">+</button></span></label></div>
+      <div id="cats"></div>
+    </section>
+    <section id="pClips">
+      <div class="hd2"><h2>Clips <span id="nClips"></span></h2><button id="bExport" class="p" data-i="export">Exportar</button></div>
+      <div id="filters"></div>
+      <div id="clips"></div>
+    </section>
+  </aside>
+</main>
+<main id="board" hidden>
+  <section id="bleft"><div id="bdrawbar"></div><div id="bwrap"><canvas id="bcv"></canvas></div></section>
+  <aside id="bside"></aside>
+</main>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="fVid" accept="video/*,.mkv,.mp4,.mov,.webm" multiple hidden><input type="file" id="fRel" accept="video/*,.mkv" hidden><input type="file" id="fImg" accept="image/*" hidden><input type="file" id="fProj" accept=".json,application/json" hidden>
+<script src="draw.js"></script>
+<script src="export.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
