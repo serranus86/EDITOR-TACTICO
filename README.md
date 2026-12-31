@@ -36,6 +36,7 @@ Abre un clip, pulsa **Métricas** y marca 4 puntos del campo en un momento en qu
 - `docs/cantera/`: la app de gestión de la cantera (un solo HTML).
 - `docs/`: la app (HTML, CSS y JavaScript, sin compilar). Al cambiar algo, sube el número de versión en `sw.js` para que se actualice en los dispositivos instalados.
 - `android/`: el instalador para Android. `build.sh` crea el APK. La clave de firma no está en el repositorio.
+- `pruebas/`: comprueban la app en un navegador y los cálculos con resultados conocidos. Se pasan solas con cada cambio y cada lunes (pestaña **Actions**). A mano: `cd pruebas && npm install && npx playwright install chromium && npm test`.
 - `herramientas/un-solo-html.py`: junta la app en un único archivo HTML que se abre con doble clic.
 
 ## Componentes de terceros

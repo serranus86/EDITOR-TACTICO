@@ -1,0 +1,1 @@
+{ "name": "pruebas-editor-tactico", "private": true, "scripts": { "test": "node calculo.js && node app.js" }, "devDependencies": { "playwright": "^1.56.0" } }

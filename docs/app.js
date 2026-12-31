@@ -85,7 +85,7 @@ const pick = (id, many) => new Promise(ok => { const i = $(id); i.value = ''; i.
 /* ---------- Vídeos ---------- */
 const vid = $('vid'), V = id => S.videos.find(v => v.id === id), C = id => S.cats.find(c => c.id === id) || { name: 'Sin categoría', color: '#8a938c' };
 const urlOf = id => { if (!urls.has(id) && blobs.has(id)) urls.set(id, URL.createObjectURL(blobs.get(id))); return urls.get(id); };
-const probe = b => new Promise((ok, ko) => { const v = h('video', { preload: 'metadata', muted: true }), u = URL.createObjectURL(b); const end = f => (URL.revokeObjectURL(u), f); v.onloadedmetadata = () => { v.videoWidth ? end(ok)({ dur: v.duration, w: v.videoWidth, h: v.videoHeight }) : end(ko)(); }; v.onerror = () => end(ko)(); v.src = u; });
+const probe = b => new Promise((ok, ko) => { const v = h('video', { preload: 'metadata', muted: true }), u = URL.createObjectURL(b), end = m => { clearTimeout(w); v.onloadedmetadata = v.onerror = null; v.removeAttribute('src'); v.load(); URL.revokeObjectURL(u); m?.w ? ok(m) : ko(); }, w = setTimeout(end, 20000); v.onloadedmetadata = () => end({ dur: v.duration, w: v.videoWidth, h: v.videoHeight }); v.onerror = () => end(); v.src = u; });
 async function addVideo(b, name, id = uid(), quiet) {
   let m; try { m = await probe(b); } catch { toast(`«${name}» no se puede abrir en este dispositivo. Prueba con un vídeo MP4 (H.264).`, null, 8000); return null; }
   const v = { id, name, size: b.size, dur: m.dur, w: m.w, h: m.h, adj: { ...ADJ0 } }; blobs.set(id, b); S.videos.push(v); save(); await openVideo(id); if (!quiet) keepBlob(id, b); return v;

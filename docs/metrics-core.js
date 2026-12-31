@@ -180,7 +180,7 @@ const MX = (() => {
     let dist = 0, time = 0, max = 0, sprints = 0, hi = 0, sx = 0, sy = 0, n = 0; const z = ZONES.map(() => 0);
     for (const a of parts) {
       let run = 0; for (let i = 0; i < a.length; i++) {
-        const [t, x, y, v] = a[i]; sx += x; sy += y; n++; const w = a.slice(Math.max(0, i - 1), i + 2).map(p => p[3]); if (w.length === 3) max = Math.max(max, Math.min(...w));
+        const [t, x, y, v] = a[i]; sx += x; sy += y; n++; const w = a.filter(p => Math.abs(p[0] - t) <= .36).map(p => p[3]); if (w.length > 2 && t - a[0][0] > .3 && a[a.length - 1][0] - t > .3) max = Math.max(max, w.reduce((p, q) => p + q) / w.length);
         if (i) { const d = t - a[i - 1][0], m = (v + a[i - 1][3]) / 2, e = m / 3.6 * d; dist += e; time += d; const k = ZONES.findIndex(q => m < q[2]); z[k] += e; if (m >= 20) hi += e; if (m >= 25) { run += d; if (run >= .7 && run - d < .7) sprints++; } else run = 0; }
       }
     }
