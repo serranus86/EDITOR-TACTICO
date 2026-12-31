@@ -63,8 +63,7 @@ button{cursor:pointer}
   <button class="cfgb" data-a="settings">Ajustes</button>
   <button class="cfgb" id="instB" hidden style="background:var(--acc);border-color:var(--acc)">Instalar en el ordenador</button>
   <nav class="nav" id="nav">
-   <button data-a="go" data-v="jug" class="on"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Jugadores</button>
-   <button data-a="go" data-v="eq"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Equipos</button>
+   <button data-a="go" data-v="eq" class="on"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Equipos</button>
    <button data-a="go" data-v="met"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg>Metodología</button>
    <button data-a="go" data-v="piz"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M12 5v14"/><circle cx="12" cy="12" r="3"/></svg>Pizarra táctica</button>
    <button data-a="go" data-v="ent" id="navEnt"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/></svg>Entrenadores</button>
@@ -285,7 +284,7 @@ const nextSeason=s=>{const y=+s.slice(0,4)+1;return `${y}-${String(y+1).slice(2)
 const cfg=()=>Object.assign({club:'Mi cantera',temporada:seasonNow(),prendas:DEF_PRENDAS.slice(),camaras:['Veo 1','Veo 2','Veo 3']},get('cfg')||{},PUB||{});
 const fullName=p=>`${p.nombre||''} ${p.apellidos||''}`.trim();
 const teamName=id=>get(id)?.nombre||'';
-const st={rT:'',rP:'',rE:'',rQ:'',view:'jug',team:null,tab:'plan',ses:null,q:'',fT:'',fR:'',wk:0,mm:'fin',mT:''};
+const st={rT:'',rP:'',rE:'',rQ:'',view:'eq',team:null,tab:'plan',ses:null,q:'',fT:'',fR:'',wk:0,mm:'fin',mT:''};
 
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,3200)}
 
@@ -362,6 +361,7 @@ function render(){
  const keep={};document.querySelectorAll('[data-keep]').forEach(e=>keep[e.dataset.keep]=e.scrollLeft);
  const c=cfg();$('#clubName').textContent=c.club;$('#season').textContent='Temporada '+c.temporada;
  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(st.from==='met'&&st.view==='eq'?'met':st.view)));
+ if(st.view==='jug')st.view='eq';
  if(st.view==='jug')vPlayers();
  else if(st.view==='eq'){if(st.ses&&get(st.ses))vSession();else if(st.team&&get(st.team)){st.ses=null;vTeam()}else{st.team=null;st.ses=null;vTeams()}}
  else if(st.view==='par')vMatches();
@@ -509,7 +509,7 @@ function openPlayer(id,preTeam){
 /* ---------- EQUIPOS ---------- */
 function vTeams(){
  const ts=all('t').sort((a,b)=>a.nombre.localeCompare(b.nombre));
- main.innerHTML=`<section class="wrap"><div class="head"><h1>Equipos</h1><p class="mut">${ts.length} equipos</p><span style="flex:1"></span>${isDir()?'<button class="btn" data-a="newT">+ Nuevo equipo</button>':''}</div>
+ main.innerHTML=`<section class="wrap"><div class="head"><h1>Equipos</h1><p class="mut">${ts.length} equipos</p><span style="flex:1"></span><button class="btn2" data-a="lesAll">Lesiones</button>${isDir()?`<button class="btn2" data-a="renov">Renovaciones ${esc(nextSeason(cfg().temporada))}</button><button class="btn" data-a="newT">+ Nuevo equipo</button>`:''}</div>
  ${emptyHint()}
  <div class="cards">${ts.map(t=>{const n=all('p').filter(p=>p.equipo===t.id).length,ses=all('s').filter(s=>s.team===t.id).length;return `<button class="card" data-a="openT" data-id="${esc(t.id)}"><div class="stripe" style="background:${esc(t.color)}"></div><div class="in"><h3>${esc(t.nombre)}</h3><div class="mut">${esc(t.cat||'')} · ${t.mod==='F11'?'Fútbol 11':'Fútbol 7'}</div><div style="margin-top:10px">${n} jugadores · ${ses} sesiones</div>${coachLbl(t)?`<div class="mut" style="font-size:14px">${esc(coachLbl(t))}</div>`:''}</div></button>`}).join('')}</div>
  ${ts.length?'':'<p class="mut">Todavía no hay equipos.</p>'}</section>`;

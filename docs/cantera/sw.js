@@ -1,5 +1,5 @@
 // Guarda la app de la cantera para que funcione sin internet. Sube el número al publicar cambios.
-const C = 'cantera-4';
+const C = 'cantera-5';
 const F = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-mask.png', 'icon-180.png'];
 const EXT = /^https:\/\/(cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)\//;
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(F)).then(() => self.skipWaiting())));
