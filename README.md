@@ -34,7 +34,8 @@ Abre un clip, pulsa **Métricas** y marca 4 puntos del campo en un momento en qu
 ## Carpetas
 
 - `docs/cantera/`: la app de gestión de la cantera (un solo HTML).
-- `docs/`: la app (HTML, CSS y JavaScript, sin compilar). Al cambiar algo, sube el número de versión en `sw.js` para que se actualice en los dispositivos instalados.
+- `docs/`: la app (HTML, CSS y JavaScript, sin compilar). Al cambiar algo, ejecuta `python3 herramientas/version.py <versión>`: la app instalada se actualiza sola al abrirla y, si ya está abierta, muestra el botón **Actualizar**.
+- **Versiones** (Releases): con cada versión nueva, GitHub crea solo el archivo para PC, que se abre con doble clic.
 - `android/`: el instalador para Android. `build.sh` crea el APK. La clave de firma no está en el repositorio.
 - `pruebas/`: comprueban la app en un navegador y los cálculos con resultados conocidos. Se pasan solas con cada cambio y cada lunes (pestaña **Actions**). A mano: `cd pruebas && npm install && npx playwright install chromium && npm test`.
 - `herramientas/un-solo-html.py`: junta la app en un único archivo HTML que se abre con doble clic.

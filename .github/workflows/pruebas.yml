@@ -22,3 +22,18 @@ jobs:
       - run: npm test
         working-directory: pruebas
         env: { CANAL: chrome }
+  version-pc:
+    # Con cada versión nueva crea el archivo para PC y lo deja en Releases
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: probar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          V=$(python3 -c "import json;print(json.load(open('docs/version.json'))['v'])")
+          if gh release view "v$V" >/dev/null 2>&1; then echo "La versión $V ya está publicada"; exit 0; fi
+          python3 herramientas/un-solo-html.py Editor-tactico-PC.html
+          gh release create "v$V" Editor-tactico-PC.html --target "$GITHUB_SHA" --title "Editor táctico $V" --notes "Archivo para PC: descárgalo y ábrelo con doble clic en Chrome o Edge. La app instalada desde la web se actualiza sola."

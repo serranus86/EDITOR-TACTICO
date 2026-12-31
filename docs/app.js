@@ -75,7 +75,7 @@ async function settings() {
   const ok = await modal('Personalizar el programa', [fld('Nombre del programa o del club', name),
     h('div', { className: 'row' }, pic, h('button', { type: 'button', onclick: async () => { const f = await pick('fImg'); if (!f) return; try { const i = await imgOf(URL.createObjectURL(f)), k = Math.min(1, 512 / Math.max(i.width, i.height)), cv = h('canvas', { width: Math.max(1, i.width * k), height: Math.max(1, i.height * k) }); cv.getContext('2d').drawImage(i, 0, 0, cv.width, cv.height); setPic(cv.toDataURL('image/png')); } catch { toast('No se pudo leer esa imagen.'); } } }, 'Elegir escudo'), h('button', { type: 'button', onclick: () => setPic('') }, 'Quitar escudo')),
     h('div', { className: 'fld' }, 'Temas de color', h('div', { className: 'swatches' }, THEMES.map(([n, a, b]) => h('button', { type: 'button', className: 'th2', onclick: () => { cb.value = c.base = a; ca.value = c.accent = b; theme(c); } }, h('i', { style: { '--a': a, '--b': b } }), n)))),
-    h('div', { className: 'cols' }, h('label', { className: 'ck' }, cb, 'Color de fondo'), h('label', { className: 'ck' }, ca, 'Color de botones'))],
+    h('div', { className: 'cols' }, h('label', { className: 'ck' }, cb, 'Color de fondo'), h('label', { className: 'ck' }, ca, 'Color de botones')), h('p', { className: 'hint' }, 'Versión ' + VERSION)],
     [{ t: 'Cancelar' }, { t: 'Guardar', main: true, v: () => true }]);
   if (ok) { c.name = c.name.trim() || 'Editor de vídeo táctico'; S.cfg = c; save(); } theme();
 }
@@ -421,11 +421,25 @@ addEventListener('beforeunload', e => { if (live) e.preventDefault(); });
   const A = $('emptyArt'); A.setAttribute('preserveAspectRatio', 'xMidYMid slice');
   A.innerHTML = '<g fill="#2a6b44">' + [0, 2, 4, 6].map(i => `<path d="M${i * 92 - 40} 0h92L${i * 92 + 12} 360h-92z"/>`).join('') + '</g><g fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3"><path d="M330-10L290 370M640 60H520l-24 240h150M640 120h-52l-12 120h70"/><ellipse cx="310" cy="180" rx="66" ry="62"/><path d="M507 138c-34 8-38 74-8 84"/></g><g stroke="#ffd23f" stroke-width="6" fill="none" stroke-linecap="round"><path d="M92 268C170 330 300 330 392 262" stroke-dasharray="15 13"/><path d="M420 92L520 160"/></g><path d="M410 248l-26 2 12 22zM532 168l-24-2 11-17z" fill="#ffd23f"/><g stroke-width="3"><g fill="#e6303c" stroke="#fff"><circle cx="78" cy="256" r="17"/><circle cx="404" cy="82" r="17"/><circle cx="150" cy="70" r="17"/></g><g fill="#2456d6" stroke="#fff"><circle cx="470" cy="214" r="17"/><circle cx="548" cy="120" r="17"/><circle cx="222" cy="300" r="17"/></g></g>';
 }
+/* ---------- Actualizaciones ---------- */
+const VERSION = '1.3', WEB = 'https://serranus86.github.io/EDITOR-TACTICO/', PCFILE = 'https://github.com/serranus86/EDITOR-TACTICO/releases/latest/download/Editor-tactico-PC.html';
+function updates() {
+  let used = false, hint; for (const e of ['pointerdown', 'keydown', 'drop']) addEventListener(e, () => { used = true; }, { capture: true, once: true });
+  const offer = f => { if (!$('bUpd').hidden) return; $('bUpd').hidden = false; $('bUpd').onclick = f; hint = () => toast('Hay una versión nueva del editor.', ['Actualizar', f], 15000); hint(); };
+  if (location.protocol === 'file:') { // archivo HTML del ordenador: no puede cambiarse solo, así que ofrece descargar el nuevo
+    const n = v => v.split('.').reduce((a, x) => a * 1000 + +x, 0); fetch(WEB + 'version.json', { cache: 'no-store' }).then(r => r.json()).then(r => { if (/^\d+\.\d+$/.test(r.v) && n(r.v) > n(VERSION)) offer(() => { h('a', { href: PCFILE }).click(); toast('Se está descargando la versión nueva. Úsala en lugar de este archivo. Para pasar tus clips, guarda antes el proyecto y ábrelo en ella.', null, 12000); }); }).catch(() => {}); return;
+  }
+  const sw = navigator.serviceWorker; if (!sw || window.claude || window.AndroidHost || location.protocol !== 'https:' && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+  const had = !!sw.controller; let done = false; const go = async () => { if (live) return toast('Termina el directo antes de actualizar.'); closeScene(); await flushSave(); location.reload(); };
+  // Recién abierta se actualiza sola; si ya se está usando, avisa para no cortar el trabajo
+  sw.addEventListener('controllerchange', () => { if (!had || done) return; done = true; used || live ? offer(go) : go(); });
+  sw.register('sw.js', { updateViaCache: 'none' }).then(r => { let last = Date.now(); const look = () => { if (doc.hidden || Date.now() - last < 6e5) return; last = Date.now(); r.update().catch(() => {}); }; doc.addEventListener('visibilitychange', look); addEventListener('online', look); setInterval(look, 18e5); }).catch(() => {});
+}
 async function load(s) { vid.pause(); clip = scene = null; bd = null; S = s; urls.forEach(u => URL.revokeObjectURL(u)); urls.clear(); for (const v of S.videos) if (!blobs.has(v.id)) { const b = await DB.get('blobs', v.id).catch(() => null); if (b) blobs.set(v.id, b); } theme(); await openVideo(S.videos[0]?.id); }
 (async () => {
   theme(); ui(); tick(); let s; try { s = await DB.get('kv', 'state'); } catch {} if (s?.v === 1) { const F = fresh(); await load({ ...F, ...s, cfg: { ...F.cfg, ...s.cfg }, exp: { ...F.exp, ...s.exp } }); }
   try { const r = await DB.get('kv', 'rec'), parts = r && await DB.all('rec'); if (parts?.length && !live) { if (await confirmBox('Hay una grabación sin terminar', 'La app se cerró durante un directo. Puedes recuperar lo grabado y sus clips.', 'Recuperar')) await finishRec(r.id, new Blob(parts, { type: r.type })); else { S.clips = S.clips.filter(c => c.vid !== r.id); await DB.clear('rec'); await DB.del('kv', 'rec'); save(); ui(); } } } catch {}
-  if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.claude && !window.AndroidHost || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) navigator.serviceWorker?.register('sw.js').catch(() => {});
+  updates();
 })();
-window.__app = { get S() { return S; }, build, get clip() { return clip; } };
+window.__app = { VERSION, get S() { return S; }, build, get clip() { return clip; } };
 }
