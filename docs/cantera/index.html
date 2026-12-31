@@ -167,6 +167,11 @@ button{cursor:pointer}
 .ppick details{border:1px solid var(--line);border-left:5px solid var(--pc);border-radius:10px;padding:6px 12px;margin-bottom:8px}
 .ppick summary{font-weight:700;cursor:pointer;color:var(--pc);padding:4px 0}.ppick label.chk{padding:3px 0;font-weight:400}
 .pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pchips .pchip{display:inline-block;font-size:14px;margin:0;padding:4px 8px}
+.wdp{display:flex;gap:6px;flex-wrap:wrap}.wdp label{display:block}.wdp input{position:absolute;opacity:0}
+.wdp span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);font-weight:700;color:var(--ink);cursor:pointer}
+.wdp input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}.wdp input:focus-visible+span{outline:3px solid var(--acc)}
+.fase{border-left:6px solid var(--fc);padding-left:14px;margin:18px 0 8px}.fase-cal{--fc:#fdd835}.fase-pp{--fc:var(--acc)}.fase-vc{--fc:#00acc1}
+.fh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}.fh h2{margin:0}
 .sumbox div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .sumbox b{display:block;font:700 26px "Barlow Condensed",sans-serif}
 .sumbox span{font-size:14px;color:var(--mut)}
@@ -567,10 +572,10 @@ const byDate=(a,b)=>(a.inicio||a.fecha||'').localeCompare(b.inicio||b.fecha||'')
 function tPlan(t){
  const ms=all('m').filter(m=>m.team===t.id).sort(byDate);
 const loose=all('s').filter(x=>x.team===t.id&&!get(x.micro)).sort(byDate);
- return (loose.length?`<article class="meso"><header><div><h3 style="margin:0">Sesiones del calendario</h3><div class="mut" style="font-size:14px">Creadas desde Metodología, sin mesociclo</div></div></header><div class="micro"><div class="sess">${loose.map(s=>`<button data-a="openS" data-id="${esc(s.id)}"><b>${esc(s.nombre)}</b><small>${fmtD(s.fecha)}</small></button>`).join('')}</div></div></article>`:'')+`<div class="bar"><span class="mut">Mesociclos → microciclos → sesiones de entrenamiento con ejercicios dibujados en la pizarra.</span><span class="sp"></span><button class="btn" data-a="newM">+ Mesociclo</button></div>
- ${ms.length?ms.map(m=>{const us=all('u').filter(u=>u.meso===m.id).sort(byDate);return `<article class="meso"><header><div><h3 style="margin:0">${esc(m.nombre)}</h3><div class="mut" style="font-size:14px">${fmtD(m.inicio)}${m.fin?' – '+fmtD(m.fin):''}${m.obj?' · '+esc(m.obj):''}</div></div><button class="btn2" data-a="newU" data-id="${esc(m.id)}">+ Microciclo</button><button class="btn3" data-a="editM" data-id="${esc(m.id)}">Editar</button><button class="btn3 red" data-a="delM" data-id="${esc(m.id)}">Borrar</button></header>
- ${us.length?us.map(u=>{const ss=all('s').filter(s=>s.micro===u.id).sort(byDate);return `<div class="micro"><div class="mh"><div><b>${esc(u.nombre)}</b> <span class="mut" style="font-size:14px">${fmtD(u.inicio)}${u.fin?' – '+fmtD(u.fin):''}${u.obj?' · '+esc(u.obj):''}</span></div><button class="btn2" data-a="newS" data-id="${esc(u.id)}">+ Sesión</button><button class="btn3" data-a="editU" data-id="${esc(u.id)}">Editar</button><button class="btn3 red" data-a="delU" data-id="${esc(u.id)}">Borrar</button></div>
- <div class="sess">${ss.map(s=>{const n=all('e').filter(e=>e.ses===s.id).length;return `<button data-a="openS" data-id="${esc(s.id)}"><b>${esc(s.nombre)}</b><small>${fmtD(s.fecha)} · ${n} ejercicio${n===1?'':'s'}</small></button>`}).join('')||'<span class="mut" style="font-size:14px">Sin sesiones todavía.</span>'}</div></div>`}).join(''):'<div class="micro mut">Añade el primer microciclo de este mesociclo.</div>'}</article>`}).join(''):'<div class="empty"><p>Crea un mesociclo (por ejemplo, «Pretemporada» o «Bloque 1») para empezar a planificar.</p></div>'}`;
+ return (loose.length?`<article class="meso"><header><div><h3 style="margin:0">Sesiones del calendario</h3><div class="mut" style="font-size:14px">Creadas desde Metodología, sin mesociclo</div></div></header><div class="micro"><div class="sess">${loose.map(s=>`<button data-a="openS" data-id="${esc(s.id)}"><b>${esc(s.nombre)}</b><small>${fmtD(s.fecha)}</small></button>`).join('')}</div></div></article>`:'')+`<div class="bar"><span class="mut">Mesociclos → microciclos → sesiones de entrenamiento con ejercicios dibujados en la pizarra.</span><span class="sp"></span><button class="btn2" data-a="newM">+ Un mesociclo</button><button class="btn" data-a="planW">Crear planificación</button></div>
+ ${ms.length?ms.map(m=>{const us=all('u').filter(u=>u.meso===m.id).sort(byDate);return `<article class="meso"><header><div><h3 style="margin:0">${esc(m.nombre)}</h3><div class="mut" style="font-size:14px">${fmtD(m.inicio)}${m.fin?' – '+fmtD(m.fin):''}${m.obj?' · '+esc(m.obj):''}</div></div><button class="btn2" data-a="addU" data-id="${esc(m.id)}">+ Microciclos</button><button class="btn3" data-a="editM" data-id="${esc(m.id)}">Editar</button><button class="btn3 red" data-a="delM" data-id="${esc(m.id)}">Borrar</button></header>
+ ${us.length?us.map(u=>{const ss=all('s').filter(s=>s.micro===u.id).sort(byDate);return `<div class="micro"><div class="mh"><div><b>${esc(u.nombre)}</b> <span class="mut" style="font-size:14px">${fmtD(u.inicio)}${u.fin?' – '+fmtD(u.fin):''}${u.obj?' · '+esc(u.obj):''}</span></div><button class="btn2" data-a="addS" data-id="${esc(u.id)}">+ Sesiones</button><button class="btn3" data-a="newS" data-id="${esc(u.id)}">+ Una sesión</button><button class="btn3" data-a="editU" data-id="${esc(u.id)}">Editar</button><button class="btn3 red" data-a="delU" data-id="${esc(u.id)}">Borrar</button></div>
+ <div class="sess">${ss.map(s=>{const n=all('e').filter(e=>e.ses===s.id).length;return `<button data-a="openS" data-id="${esc(s.id)}"><b>${esc(s.nombre)}</b><small>${fmtD(s.fecha)} · ${n} ejercicio${n===1?'':'s'}</small></button>`}).join('')||'<span class="mut" style="font-size:14px">Sin sesiones todavía.</span>'}</div></div>`}).join(''):'<div class="micro mut">Añade el primer microciclo de este mesociclo.</div>'}</article>`}).join(''):'<div class="empty"><p>Pulsa «Crear planificación» para generar de una vez varios mesociclos, sus microciclos y las sesiones, o crea un mesociclo suelto.</p></div>'}`;
 }
 function cycleForm(kind,id,parent){
  const isM=kind==='m',o=id?clone(get(id)):isM?{k:'m',id:uid('m'),team:st.team}:{k:'u',id:uid('u'),meso:parent,team:st.team};
@@ -615,18 +620,14 @@ function vSession(){
  </div>
  ${(s.pr||[]).length?`<div style="margin-bottom:14px"><b>Contenidos:</b><div class="pchips">${s.pr.map(prChip).join('')}</div></div>`:''}
  ${s.mat||s.notas||s.lugar?`<p>${s.lugar?`<b>Lugar:</b> ${esc(s.lugar)}<br>`:''}${s.mat?`<b>Material:</b> ${esc(s.mat)}<br>`:''}${s.notas?`<span class="desc">${esc(s.notas)}</span>`:''}</p>`:''}
- <div class="bar"><h2 style="margin-right:auto">Ejercicios</h2><button class="btn2" data-a="exFromLib">Usar una pizarra guardada</button><button class="btn" data-a="newEx">+ Nuevo ejercicio</button></div>
- ${ex.length?ex.map((e,i)=>`<article class="ex"><div>${e.board?`<button data-a="exBoard" data-id="${esc(e.id)}" style="border:0;padding:0;background:none;width:100%" aria-label="Editar pizarra">${boardSVG(e.board,640,'thumb')}</button>`:`<button class="btn2" data-a="exBoard" data-id="${esc(e.id)}" style="width:100%;min-height:150px">Dibujar en la pizarra</button>`}</div>
- <div><h3>${i+1}. ${esc(e.titulo)}</h3><div class="meta">${e.dur?`<span>${esc(e.dur)} min</span>`:''}${e.esp?`<span>Espacio: ${esc(e.esp)}</span>`:''}${e.jug?`<span>Jugadores: ${esc(e.jug)}</span>`:''}${e.fase?`<span>${esc(e.fase)}</span>`:''}</div>
- ${e.obj?`<div><b>Objetivo:</b> ${esc(e.obj)}</div>`:''}<div class="desc">${esc(e.desc)}</div>
- <div style="display:flex;flex-wrap:wrap;gap:2px;margin-top:8px"><button class="btn3" data-a="exBoard" data-id="${esc(e.id)}">Pizarra</button><button class="btn3" data-a="editEx" data-id="${esc(e.id)}">Editar</button><button class="btn3" data-a="mvEx" data-d="-1" data-id="${esc(e.id)}" ${i?'':'disabled'}>↑ Subir</button><button class="btn3" data-a="mvEx" data-d="1" data-id="${esc(e.id)}" ${i<ex.length-1?'':'disabled'}>↓ Bajar</button><button class="btn3 red" data-a="delEx" data-id="${esc(e.id)}">Eliminar</button></div></div></article>`).join(''):'<div class="empty"><p>Añade el primer ejercicio. Podrás dibujarlo en la pizarra táctica.</p></div>'}
+ ${FASES.map(([fk,fl])=>{const L=ex.filter(e=>faseOf(e)===fk),min=L.reduce((x,e)=>x+(+e.dur||0),0);return `<section class="fase fase-${fk}"><header class="fh"><h2>${fl}</h2><span class="mut">${L.length} ejercicio${L.length===1?'':'s'}${min?' · '+min+' min':''}</span><span class="sp"></span><button class="btn2" data-a="exFromLib" data-fase="${fk}">Pizarra guardada</button><button class="btn" data-a="newEx" data-fase="${fk}">+ Ejercicio</button></header>${L.length?L.map((e,i)=>exCard(e,i,L.length)).join(''):`<p class="mut" style="margin:4px 0 10px">Sin ejercicios en ${fl.toLowerCase()}.</p>`}</section>`}).join('')}
  </section>`;
 }
-function exForm(id,thenBoard){
- const s=get(st.ses),e=id?clone(get(id)):{k:'e',id:uid('e'),ses:s.id,team:s.team,o:exOf(s.id).length,board:newBoard(get(s.team)?.mod||'F11')};
+function exForm(id,thenBoard,preFase){
+ const s=get(st.ses),e=id?clone(get(id)):{k:'e',id:uid('e'),ses:s.id,team:s.team,o:exOf(s.id).length,fase:FASE_L[preFase]||'Parte principal',board:newBoard(get(s.team)?.mod||'F11')};
  modal(id?'Editar ejercicio':'Nuevo ejercicio',`<div class="grid2">
  <label>Título<input id="eT" value="${esc(e.titulo)}" placeholder="Rondo 5×2"></label>
- <label>Fase<select id="eF">${['','Calentamiento','Parte principal','Vuelta a la calma','Partido / juego real'].map(x=>`<option ${x===e.fase?'selected':''}>${x}</option>`).join('')}</select></label>
+ <label>Parte de la sesión<select id="eF">${FASES.map(([k,x])=>`<option ${k===faseOf(e)?'selected':''}>${x}</option>`).join('')}</select></label>
  <label>Duración (min)<input id="eD" type="number" min="0" value="${esc(e.dur)}"></label>
  <label>Espacio<input id="eE" value="${esc(e.esp)}" placeholder="30×20 m"></label>
  <label>Jugadores<input id="eJ" value="${esc(e.jug)}" placeholder="5 vs 2"></label>
@@ -780,6 +781,82 @@ async function ropaPdf(){
  await saveFile(`Pedido de ropa ${today()}.pdf`,doc.output('blob'));
 }
 
+/* ---------- PLANIFICACIÓN EN BLOQUE ---------- */
+const FASES=[['cal','Calentamiento'],['pp','Parte principal'],['vc','Vuelta a la calma']];
+const FASE_L=Object.fromEntries(FASES);
+const faseOf=e=>e.fase==='Calentamiento'?'cal':e.fase==='Vuelta a la calma'?'vc':'pp';
+const exOrd=sid=>{const ex=exOf(sid);return FASES.flatMap(([k])=>ex.filter(e=>faseOf(e)===k))};
+const WD=['L','M','X','J','V','S','D'];
+const wdPicker=sel=>`<div class="wdp">${WD.map((d,i)=>`<label title="${['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'][i]}"><input type="checkbox" data-wd="${i}" ${sel.includes(i)?'checked':''}><span>${d}</span></label>`).join('')}</div>`;
+const pickedWd=root=>[...root.querySelectorAll('[data-wd]:checked')].map(x=>+x.dataset.wd);
+const addDays=(f,n)=>{const d=new Date(f+'T12:00');d.setDate(d.getDate()+n);return ymd(d)};
+const wdOf=f=>(new Date(f+'T12:00').getDay()+6)%7;
+function sesDates(from,to,wds){const out=[];if(!from||!to)return out;for(let f=from,i=0;f<=to&&i<800;f=addDays(f,1),i++)if(wds.includes(wdOf(f)))out.push(f);return out}
+const nextSesN=team=>all('s').filter(s=>s.team===team).length+1;
+function nextMonday(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+((8-d.getDay())%7||7));return ymd(d)}
+const microFor=(team,f)=>all('u').find(u=>u.team===team&&u.inicio&&u.inicio<=f&&(u.fin||u.inicio)>=f);
+function teamWd(team){const t=get(team);return t?.wd||[0,2]}
+function planWizard(){
+ const t=get(st.team),ms=all('m').filter(m=>m.team===t.id),lastEnd=[...ms,...all('u').filter(u=>u.team===t.id)].map(x=>x.fin||x.inicio||'').sort().pop();
+ const start0=lastEnd&&lastEnd>=today()?addDays(lastEnd,1):nextMonday();
+ const w=modal('Crear planificación',`<p class="mut" style="margin-top:0">Crea de una vez varios mesociclos con sus microciclos (de una semana) y las sesiones de cada microciclo.</p><div class="grid2">
+ <label>Número de mesociclos<input id="pwM" type="number" min="1" max="12" value="3"></label>
+ <label>Microciclos por mesociclo<input id="pwU" type="number" min="1" max="10" value="4"></label>
+ <label>Fecha de inicio<input id="pwF" type="date" value="${start0}"></label>
+ <label>Nombre de los mesociclos<input id="pwN" value="Mesociclo"></label>
+ <label>Hora de entrenamiento<input id="pwH" type="time" value="${esc(t.hora||'18:00')}"></label>
+ <label>Duración (min)<input id="pwD" type="number" min="0" value="90"></label></div>
+ <h3>Días de entrenamiento</h3>${wdPicker(teamWd(t.id))}<p id="pwP" class="mut" style="margin-bottom:0"></p>`,{ok:'Crear planificación',onOk:()=>{
+  const r=calc();if(!r.ses)return toast('Elige al menos un día de entrenamiento'),false;
+  const items=[];let n=nextSesN(t.id);const base=ms.length;
+  for(let i=0;i<r.M;i++){const mi=addDays(r.F,i*r.U*7),m={k:'m',id:uid('m'),team:t.id,nombre:`${r.N} ${base+i+1}`,inicio:mi,fin:addDays(mi,r.U*7-1)};items.push(m);
+   for(let j=0;j<r.U;j++){const ui=addDays(mi,j*7),u={k:'u',id:uid('u'),team:t.id,meso:m.id,nombre:`Microciclo ${j+1}`,inicio:ui,fin:addDays(ui,6)};items.push(u);
+    sesDates(u.inicio,u.fin,r.wd).forEach(f=>items.push({k:'s',id:uid('s'),team:t.id,micro:u.id,fecha:f,hora:r.H,dur:r.D,nombre:`Sesión ${n++}`}))}}
+  put(...items,{...clone(t),wd:r.wd});toast(`${r.M} mesociclos, ${r.M*r.U} microciclos y ${r.ses} sesiones creados`);
+ }});
+ const calc=()=>{const M=Math.max(1,Math.min(12,+$('#pwM').value||1)),U=Math.max(1,Math.min(10,+$('#pwU').value||1)),F=$('#pwF').value||nextMonday(),wd=pickedWd(w),end=addDays(F,M*U*7-1);return {M,U,F,wd,N:$('#pwN').value.trim()||'Mesociclo',H:$('#pwH').value,D:$('#pwD').value,end,ses:sesDates(F,end,wd).length}};
+ const pv=()=>{const r=calc();$('#pwP').innerHTML=`Se crearán <b>${r.M}</b> mesociclos, <b>${r.M*r.U}</b> microciclos y <b>${r.ses}</b> sesiones, del ${fmtD(r.F)} al ${fmtD(r.end)}.`};
+ w.addEventListener('input',pv);w.addEventListener('change',pv);pv();
+}
+function addMicros(mesoId){
+ const m=get(mesoId),us=all('u').filter(u=>u.meso===m.id),last=us.map(u=>u.fin||u.inicio||'').sort().pop();
+ const w=modal(`Añadir microciclos a «${m.nombre}»`,`<div class="grid2">
+ <label>Número de microciclos<input id="amN" type="number" min="1" max="12" value="${us.length?1:4}"></label>
+ <label>Empiezan el<input id="amF" type="date" value="${last?addDays(last,1):(m.inicio||nextMonday())}"></label>
+ <label>Hora<input id="amH" type="time" value="18:00"></label><label>Duración (min)<input id="amD" type="number" value="90"></label></div>
+ <h3>Días de entrenamiento de cada microciclo</h3>${wdPicker(teamWd(m.team))}<p class="mut" id="amP"></p>`,{ok:'Añadir',onOk:()=>{
+  const N=Math.max(1,+$('#amN').value||1),F=$('#amF').value||nextMonday(),wd=pickedWd(w),items=[];let n=nextSesN(m.team);
+  for(let j=0;j<N;j++){const ui=addDays(F,j*7),u={k:'u',id:uid('u'),team:m.team,meso:m.id,nombre:`Microciclo ${us.length+j+1}`,inicio:ui,fin:addDays(ui,6)};items.push(u);
+   sesDates(u.inicio,u.fin,wd).forEach(f=>items.push({k:'s',id:uid('s'),team:m.team,micro:u.id,fecha:f,hora:$('#amH').value,dur:$('#amD').value,nombre:`Sesión ${n++}`}))}
+  const end=addDays(F,N*7-1),mm=clone(m);if(!mm.inicio||mm.inicio>F)mm.inicio=F;if(!mm.fin||mm.fin<end)mm.fin=end;
+  put(...items,mm);toast(`${N} microciclos añadidos`);
+ }});
+ const pv=()=>{const N=Math.max(1,+$('#amN').value||1),F=$('#amF').value;$('#amP').textContent=F?`${N} microciclos del ${fmtD(F)} al ${fmtD(addDays(F,N*7-1))} · ${sesDates(F,addDays(F,N*7-1),pickedWd(w)).length} sesiones`:''};
+ w.addEventListener('input',pv);w.addEventListener('change',pv);pv();
+}
+function sessionsModal(o){
+ /* o: {team?, micro?, from?, to?} */
+ const teams=all('t').sort((a,b)=>a.nombre.localeCompare(b.nombre));if(!teams.length)return toast('Crea primero un equipo');
+ const u=o.micro&&get(o.micro),team0=u?u.team:(o.team||teams[0].id);
+ const w=modal(u?`Añadir sesiones a «${u.nombre}»`:'Añadir sesiones',`<div class="grid2">
+ ${u?'':`<label>Equipo<select id="smT">${teams.map(t=>`<option value="${esc(t.id)}" ${t.id===team0?'selected':''}>${esc(t.nombre)}</option>`).join('')}</select></label>`}
+ <label>Desde<input id="smF" type="date" value="${esc(o.from||u?.inicio||nextMonday())}"></label>
+ <label>Hasta<input id="smE" type="date" value="${esc(o.to||u?.fin||addDays(o.from||nextMonday(),6))}"></label>
+ <label>Hora<input id="smH" type="time" value="18:00"></label><label>Duración (min)<input id="smD" type="number" value="90"></label></div>
+ <h3>Días de entrenamiento</h3>${wdPicker(teamWd(team0))}
+ <label class="chk" style="margin-top:10px"><input type="checkbox" id="smX"> Crear también en días que ya tienen sesión</label><p class="mut" id="smP"></p>`,{ok:'Crear sesiones',onOk:()=>{
+  const r=calc();if(!r.dates.length){toast('No hay días que coincidan');return false}
+  let n=nextSesN(r.team);put(...r.dates.map(f=>({k:'s',id:uid('s'),team:r.team,micro:u?u.id:(microFor(r.team,f)?.id||''),fecha:f,hora:$('#smH').value,dur:$('#smD').value,nombre:`Sesión ${n++}`})));toast(`${r.dates.length} sesiones creadas`);
+ }});
+ const calc=()=>{const team=u?u.team:$('#smT').value,F=$('#smF').value,E=$('#smE').value,wd=pickedWd(w);let dates=sesDates(F,E,wd);if(!$('#smX').checked)dates=dates.filter(f=>!all('s').some(s=>s.team===team&&s.fecha===f));return {team,dates}};
+ const pv=()=>{const r=calc();$('#smP').innerHTML=r.dates.length?`Se crearán <b>${r.dates.length}</b> sesiones: ${r.dates.slice(0,12).map(fmtS).join(', ')}${r.dates.length>12?'…':''}`:'Ningún día coincide.'};
+ w.addEventListener('input',pv);w.addEventListener('change',pv);pv();
+}
+function exCard(e,i,len){return `<article class="ex"><div>${e.board?`<button data-a="exBoard" data-id="${esc(e.id)}" style="border:0;padding:0;background:none;width:100%" aria-label="Editar pizarra">${boardSVG(e.board,640,'thumb')}</button>`:`<button class="btn2" data-a="exBoard" data-id="${esc(e.id)}" style="width:100%;min-height:150px">Dibujar en la pizarra</button>`}</div>
+ <div><h3>${i+1}. ${esc(e.titulo)}</h3><div class="meta">${e.dur?`<span>${esc(e.dur)} min</span>`:''}${e.esp?`<span>Espacio: ${esc(e.esp)}</span>`:''}${e.jug?`<span>Jugadores: ${esc(e.jug)}</span>`:''}</div>
+ ${e.obj?`<div><b>Objetivo:</b> ${esc(e.obj)}</div>`:''}<div class="desc">${esc(e.desc)}</div>
+ <div style="display:flex;flex-wrap:wrap;gap:2px;margin-top:8px"><button class="btn3" data-a="exBoard" data-id="${esc(e.id)}">Pizarra</button><button class="btn3" data-a="editEx" data-id="${esc(e.id)}">Editar</button><button class="btn3" data-a="mvEx" data-d="-1" data-id="${esc(e.id)}" ${i?'':'disabled'}>↑ Subir</button><button class="btn3" data-a="mvEx" data-d="1" data-id="${esc(e.id)}" ${i<len-1?'':'disabled'}>↓ Bajar</button><button class="btn3 red" data-a="delEx" data-id="${esc(e.id)}">Eliminar</button></div></div></article>`}
+
 /* ---------- METODOLOGÍA ---------- */
 const PCAT=[['to','Principios tácticos ofensivos','#fb8c00'],['td','Principios tácticos defensivos','#1e88e5'],['eo','Principios técnicos ofensivos','#43a047'],['ed','Principios técnicos defensivos','#8e24aa']];
 const pcol=c=>(PCAT.find(x=>x[0]===c)||[])[2]||'#666';
@@ -819,7 +896,7 @@ function mCal(){
  const cells=[];for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);cells.push(d)}
  const weeks=cells[35].getMonth()===M-1?6:5;
  $('#mbody').innerHTML=`<div class="bar"><button class="btn2" data-a="mMon" data-d="-1" aria-label="Mes anterior">‹</button><b style="font:700 24px 'Barlow Condensed',sans-serif;min-width:170px;text-align:center">${cap(MESES[M-1])} ${Y}</b><button class="btn2" data-a="mMon" data-d="1" aria-label="Mes siguiente">›</button><button class="btn3" data-a="mMon" data-d="0">Hoy</button>
- <select id="mTsel2" aria-label="Equipo"><option value="">Todos los equipos</option>${teams.map(t=>`<option value="${esc(t.id)}" ${st.mcT===t.id?'selected':''}>${esc(t.nombre)}</option>`).join('')}</select><span class="sp"></span><button class="btn2" data-a="mPdf">PDF del mes</button></div>
+ <select id="mTsel2" aria-label="Equipo"><option value="">Todos los equipos</option>${teams.map(t=>`<option value="${esc(t.id)}" ${st.mcT===t.id?'selected':''}>${esc(t.nombre)}</option>`).join('')}</select><span class="sp"></span><button class="btn2" data-a="calSes">+ Añadir sesiones</button><button class="btn2" data-a="mPdf">PDF del mes</button></div>
  ${!all('pr').length?'<p class="banner" style="border-radius:10px">Primero crea los principios en la pestaña «Principios y subprincipios».</p>':''}
  <div class="legend">${PCAT.map(([,l,c])=>`<span><span class="tdot" style="background:${c}"></span>${l.replace('Principios ','')}</span>`).join('')}</div>
  <div class="scroll"><div class="cal"><div class="cal-h">${['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(d=>`<div>${d}</div>`).join('')}</div><div class="cal-g">${cells.slice(0,weeks*7).map(d=>{const f=ymd(d),mc=all('mc').filter(x=>x.fecha===f&&inT(x)),ss=all('s').filter(x=>x.fecha===f&&inT(x));
@@ -848,7 +925,7 @@ function dayModal(f){
   if(b.dataset.ses){closeModal();openSes(b.dataset.ses)}
   else if(b.dataset.pdf){closeModal();openSes(b.dataset.pdf);setTimeout(sessionPDF,60)}
   else if(b.dataset.new){const ids=pickedPr(w);closeModal();const t=get(tid);const n=all('s').filter(s=>s.team===tid).length+1;
-   const s={k:'s',id:uid('s'),team:tid,micro:'',fecha:f,dur:90,nombre:`Sesión ${n}${ids[0]?' · '+get(ids[0]).nombre:''}`,pr:ids};put(s);openSes(s.id);setTimeout(()=>sessionForm(s.id),50)}});
+   const s={k:'s',id:uid('s'),team:tid,micro:microFor(tid,f)?.id||'',fecha:f,dur:90,nombre:`Sesión ${n}${ids[0]?' · '+get(ids[0]).nombre:''}`,pr:ids};put(s);openSes(s.id);setTimeout(()=>sessionForm(s.id),50)}});
 }
 function openSes(id){const s=get(id);if(!s)return;st.view='eq';st.team=s.team;st.ses=id;st.from='met';render();scrollTo(0,0)}
 async function monthPDF(){
@@ -1404,19 +1481,23 @@ async function sessionPDF(){
  doc.setFontSize(10);
  info.forEach(([k,v])=>{const lines=doc.splitTextToSize(String(v),PW-2*M-28);doc.setFont('helvetica','bold');doc.text(k,M,y);doc.setFont('helvetica','normal');doc.text(lines,M+28,y);y+=lines.length*4.6+1.5});
  y+=3;
- for(let i=0;i<ex.length;i++){
-  const e=ex[i],b=e.board||newBoard(),vert=b.o==='v';
+ const exS=exOrd(s.id);let curF='',idx=0;
+ for(let i=0;i<exS.length;i++){
+  const e=exS[i],b=e.board||newBoard(),vert=b.o==='v';
+  if(faseOf(e)!==curF){curF=faseOf(e);idx=0;const L=exS.filter(x=>faseOf(x)===curF),min=L.reduce((a,x)=>a+(+x.dur||0),0);if(y>PH-60){doc.addPage();y=16}
+   doc.setFillColor(11,61,36);doc.rect(M,y,PW-2*M,9,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.text(FASE_L[curF].toUpperCase(),M+3,y+6.3);if(min)doc.text(`${min} min`,PW-M-3,y+6.3,{align:'right'});doc.setTextColor(20);y+=13}
+  idx++;
   const {cv,w,h}=await svgToPng(boardSVG(b,1200),1200);
   let iw=vert?62:96,ih=iw*h/w;if(ih>118){ih=118;iw=ih*w/h}
   const tx=M+iw+6,tw=PW-M-tx;
   doc.setFontSize(10);
-  const parts=[];if(e.fase)parts.push(['Fase',e.fase]);if(e.esp)parts.push(['Espacio',e.esp]);if(e.jug)parts.push(['Jugadores',e.jug]);if(e.obj)parts.push(['Objetivo',e.obj]);
+  const parts=[];if(e.esp)parts.push(['Espacio',e.esp]);if(e.jug)parts.push(['Jugadores',e.jug]);if(e.obj)parts.push(['Objetivo',e.obj]);
   const desc=doc.splitTextToSize(e.desc||'',tw);
   const textH=parts.reduce((a,[k,v])=>a+doc.splitTextToSize(String(v),tw-22).length*4.5+1,0)+(desc.length?desc.length*4.4+4:0);
   let blockH=10+Math.max(ih,textH)+6;
   if(y+Math.min(blockH,PH-24)>PH-14){doc.addPage();y=16}
   doc.setFillColor(232,241,234);doc.roundedRect(M,y,PW-2*M,8,1.5,1.5,'F');
-  doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(11,61,36);doc.text(`${i+1}. ${e.titulo||'Ejercicio'}`,M+3,y+5.6);
+  doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(11,61,36);doc.text(`${idx}. ${e.titulo||'Ejercicio'}`,M+3,y+5.6);
   if(e.dur){doc.text(`${e.dur} min`,PW-M-3,y+5.6,{align:'right'})}
   y+=11;doc.setTextColor(20);
   doc.addImage(cv.toDataURL('image/png'),'PNG',M,y,iw,ih);
@@ -1427,7 +1508,7 @@ async function sessionPDF(){
  }
  if(!ex.length){doc.setFontSize(11);doc.text('Esta sesión todavía no tiene ejercicios.',M,y+4)}
  const n=doc.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(120);doc.text(`${s.nombre||''} · ${t?.nombre||''}`,M,PH-7);doc.text(`${i} / ${n}`,PW-M,PH-7,{align:'right'})}
- const fname=`Sesion ${(s.nombre||'').replace(/[^\p{L}\d _-]/gu,'').trim()||'entrenamiento'} ${s.fecha||''}.pdf`.replace(/\s+/g,' ');
+ const nm=(s.nombre||'').replace(/[^\p{L}\d _-]/gu,'').trim()||'entrenamiento',fname=`${/^sesi[oó]n/i.test(nm)?'':'Sesión '}${nm} ${s.fecha||''}.pdf`.replace(/\s+/g,' ');
  await saveFile(fname,doc.output('blob'));
 }
 
@@ -1482,12 +1563,14 @@ const A={
  newS:d=>sessionForm(null,d.id),openS:d=>{st.ses=d.id;st.from='';render();scrollTo(0,0)},editS:()=>sessionForm(st.ses),
  delS:async()=>{if(!await askConfirm('¿Eliminar esta sesión y sus ejercicios?'))return;closeModal();const id=st.ses;st.ses=null;del(id,...exOf(id).map(e=>e.id))},
  backT:()=>{st.ses=null;if(st.from==='met'){st.from='';st.view='met';st.mtab='cal'}else st.tab='plan';render()},
- newEx:()=>exForm(),editEx:d=>exForm(d.id),exBoard:d=>editExBoard(d.id),
+ newEx:d=>exForm(null,null,d.fase),editEx:d=>exForm(d.id),exBoard:d=>editExBoard(d.id),
  delEx:async d=>{if(await askConfirm('¿Eliminar este ejercicio?')){closeModal();del(d.id)}},
- mvEx:d=>{const ex=exOf(st.ses),i=ex.findIndex(e=>e.id===d.id),j=i+ +d.d;if(j<0||j>=ex.length)return;const a=ex.map((e,k)=>({...clone(e),o:k}));[a[i].o,a[j].o]=[a[j].o,a[i].o];put(a[i],a[j])},
- exFromLib:()=>{const bs=all('b');if(!bs.length)return toast('No tienes pizarras guardadas todavía');const s=get(st.ses);
-  modal('Elegir pizarra guardada',`<div class="cards">${bs.map(b=>`<button class="card" data-x="extra" data-bid="${esc(b.id)}" style="padding:8px">${boardSVG(b.board,400,'thumb')}<b style="padding:6px 4px">${esc(b.nombre)}</b></button>`).join('')}</div>`,{wide:1,onExtra:e=>{const id=e.target.closest('[data-bid]').dataset.bid,b=get(id);closeModal();const ne={k:'e',id:uid('e'),ses:s.id,team:s.team,o:exOf(s.id).length,titulo:b.nombre||'Ejercicio',board:clone(b.board)};put(ne);setTimeout(()=>exForm(ne.id),0)}})},
+ mvEx:d=>{const ex0=exOf(st.ses),fk=faseOf(get(d.id)),ex=ex0.filter(e=>faseOf(e)===fk),i=ex.findIndex(e=>e.id===d.id),j=i+ +d.d;if(j<0||j>=ex.length)return;const a=ex.map((e,k)=>({...clone(e),o:k}));[a[i].o,a[j].o]=[a[j].o,a[i].o];put(a[i],a[j])},
+ exFromLib:d=>{const fase=d.fase;const bs=all('b');if(!bs.length)return toast('No tienes pizarras guardadas todavía');const s=get(st.ses);
+  modal('Elegir pizarra guardada',`<div class="cards">${bs.map(b=>`<button class="card" data-x="extra" data-bid="${esc(b.id)}" style="padding:8px">${boardSVG(b.board,400,'thumb')}<b style="padding:6px 4px">${esc(b.nombre)}</b></button>`).join('')}</div>`,{wide:1,onExtra:e=>{const id=e.target.closest('[data-bid]').dataset.bid,b=get(id);closeModal();const ne={k:'e',id:uid('e'),ses:s.id,team:s.team,o:exOf(s.id).length,fase:FASE_L[fase]||'Parte principal',titulo:b.nombre||'Ejercicio',board:clone(b.board)};put(ne);setTimeout(()=>exForm(ne.id),0)}})},
  pdf:sessionPDF,
+ planW:planWizard,addU:d=>addMicros(d.id),addS:d=>sessionsModal({micro:d.id}),
+ calSes:()=>{const [y,m]=(st.mMon||today().slice(0,7)).split('-').map(Number),last=new Date(y,m,0).getDate();sessionsModal({team:st.mcT,from:`${y}-${pad(m)}-01`,to:`${y}-${pad(m)}-${pad(last)}`})},
  mtab:d=>{st.mtab=d.t;render()},prBase:loadPrBase,prSub:d=>prForm(null,d.id),prEdit:d=>prForm(d.id),
  prDel:async d=>{const p=get(d.id),subs=all('pr').filter(x=>x.parent===p.id);if(!await askConfirm(`¿Eliminar «${p.nombre}»${subs.length?` y sus ${subs.length} subprincipios`:''}?`))return;closeModal();del(p.id,...subs.map(x=>x.id))},
  mMon:d=>{if(+d.d===0){const n=new Date();st.mMon=`${n.getFullYear()}-${pad(n.getMonth()+1)}`}else{const [y,m]=st.mMon.split('-').map(Number),x=new Date(y,m-1+ +d.d,1);st.mMon=`${x.getFullYear()}-${pad(x.getMonth()+1)}`}mCal()},
