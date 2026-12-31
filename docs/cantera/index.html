@@ -65,7 +65,7 @@ button{cursor:pointer}
   <nav class="nav" id="nav">
    <button data-a="go" data-v="jug" class="on"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Jugadores</button>
    <button data-a="go" data-v="eq"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Equipos</button>
-   <button data-a="go" data-v="par"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Partidos del finde</button>
+   <button data-a="go" data-v="met"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg>Metodología</button>
    <button data-a="go" data-v="piz"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M12 5v14"/><circle cx="12" cy="12" r="3"/></svg>Pizarra táctica</button>
    <button data-a="go" data-v="ent" id="navEnt"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/></svg>Entrenadores</button>
    <button data-a="go" data-v="ropa"><svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M8 3l-5 3 2 5 3-1v11h8V10l3 1 2-5-5-3c-1 2-2.5 3-4 3S9 5 8 3z"/></svg>Ropa</button>
@@ -148,6 +148,25 @@ button{cursor:pointer}
 .cams b{display:block;font:700 20px "Barlow Condensed",sans-serif;margin-bottom:4px}
 .cams .cf{color:#c62828;font-weight:600}
 .camsel{padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:36px;font-size:14px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.pcat{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--pc);border-radius:14px;padding-bottom:12px}
+.pcat header{padding:12px 14px 6px}.pcat h3{margin:0;color:var(--pc)}
+.prow2{border-top:1px solid var(--line);padding:6px 6px 6px 14px}
+.pmain,.psub{display:flex;align-items:center;gap:6px}.pmain b{flex:1}.psub span:first-child{flex:1;padding-left:16px;position:relative}
+.psub span:first-child::before{content:"";position:absolute;left:4px;top:.65em;width:6px;height:6px;border-radius:50%;background:var(--pc)}
+.pacts{display:flex;flex:none}.pacts .btn3{min-height:32px;padding:4px 8px;font-size:14px}
+.padd{display:flex;gap:6px;padding:10px 14px 0}.padd input{flex:1;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:40px}
+.pchip{display:block;font-size:12px;line-height:1.25;text-align:left;border-left:3px solid var(--pc);background:color-mix(in srgb,var(--pc) 14%,transparent);border-radius:4px;padding:2px 5px;margin-top:3px}
+.schip{display:block;font-size:12px;text-align:left;background:var(--deep);color:#fff;border-radius:4px;padding:2px 5px;margin-top:3px;font-weight:600}
+.cal{min-width:760px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cal-h,.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.cal-h div{padding:8px;font-size:13px;font-weight:600;color:var(--mut);border-bottom:1px solid var(--line)}
+.cday{min-height:118px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:none;padding:6px;text-align:left;vertical-align:top;display:flex;flex-direction:column;align-items:stretch;gap:0}
+.cday:hover{background:var(--soft)}.cday.out{opacity:.45}.cday .dn{font-weight:700;font-size:15px}.cday.today .dn{color:#fff;background:var(--acc);border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.cday .ct{display:block;font-size:11px;color:var(--mut);margin-top:4px;font-weight:600}
+.ppick details{border:1px solid var(--line);border-left:5px solid var(--pc);border-radius:10px;padding:6px 12px;margin-bottom:8px}
+.ppick summary{font-weight:700;cursor:pointer;color:var(--pc);padding:4px 0}.ppick label.chk{padding:3px 0;font-weight:400}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.pchips .pchip{display:inline-block;font-size:14px;margin:0;padding:4px 8px}
 .sumbox div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
 .sumbox b{display:block;font:700 26px "Barlow Condensed",sans-serif}
 .sumbox span{font-size:14px;color:var(--mut)}
@@ -270,7 +289,7 @@ const wq={},SRC=new Map(),LOC=new Map(),subs=new Set();
 let db=null,me=null,role='local',PUB=null,pubOk=false,REQ=new Map(),MYREQ=null,migrated=false,ldT=null;
 const isDir=()=>role!=='coach';
 function rebuild(){S.clear();LOC.clear();for(const [k,m] of SRC)for(const [id,v] of m){S.set(id,v);LOC.set(id,k)}}
-const colFor=k=>k==='priv'?db.collection('data/users/'+me):db.collection(`coach/${k}/items`);
+const colFor=k=>k==='pub'?db.collection('pub/met/items'):k==='priv'?db.collection('data/users/'+me):db.collection(`coach/${k}/items`);
 function saveLocal(){try{localStorage.setItem(LK,JSON.stringify([...S.values()]))}catch(e){toast('No se pudo guardar en este navegador')}}
 function wr(k,id,data){
  if(mode!=='db'){saveLocal();return}
@@ -282,6 +301,7 @@ function locFor(it){
  if(mode!=='db')return 'priv';
  if(role==='coach')return me;
  if(it.k==='c')return it.uid||'priv';
+ if(it.k==='pr')return 'pub';
  const tid=it.k==='t'?it.id:it.k==='p'?it.equipo:it.team;
  const t=it.k==='t'?it:(tid&&get(tid)),c=t&&t.ent&&get(t.ent);
  return (c&&c.uid)||'priv';
@@ -315,10 +335,10 @@ async function init(){
   db.doc('pub/cfg').onSnapshot(x=>{PUB=x.exists?x.data():null;if(!x.metadata.fromCache)pubOk=true;migrateCfg();rerender()},()=>{});
   if(role==='dir'){
    db.collection('coach').onSnapshot(snap=>{REQ=new Map(snap.docs.map(x=>[x.id,x.data()]));REQ.forEach((_,id)=>sub(id));rerender()},()=>{});
-   sub('priv',true);
+   sub('pub');sub('priv',true);
   }else{
    db.doc('coach/'+me).onSnapshot(x=>{MYREQ=x.exists?x.data():null;rerender()},()=>{});
-   sub(me,true);
+   sub('pub');sub(me,true);
   }
  }catch(e){startLocal()}
 }
@@ -336,13 +356,14 @@ function render(){
  dirty=false;
  const keep={};document.querySelectorAll('[data-keep]').forEach(e=>keep[e.dataset.keep]=e.scrollLeft);
  const c=cfg();$('#clubName').textContent=c.club;$('#season').textContent='Temporada '+c.temporada;
- document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.view));
+ document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(st.from==='met'&&st.view==='eq'?'met':st.view)));
  if(st.view==='jug')vPlayers();
  else if(st.view==='eq'){if(st.ses&&get(st.ses))vSession();else if(st.team&&get(st.team)){st.ses=null;vTeam()}else{st.team=null;st.ses=null;vTeams()}}
  else if(st.view==='par')vMatches();
  else if(st.view==='ent'&&isDir())vCoaches();
  else if(st.view==='perf')vProfile();
  else if(st.view==='ropa')vRopa();
+ else if(st.view==='met')vMet();
  else vBoards();
  document.querySelectorAll('[data-keep]').forEach(e=>{if(keep[e.dataset.keep]!=null)e.scrollLeft=keep[e.dataset.keep];else if(e.dataset.end)e.scrollLeft=e.scrollWidth});
 }
@@ -545,7 +566,8 @@ function openEv(id,tipo){
 const byDate=(a,b)=>(a.inicio||a.fecha||'').localeCompare(b.inicio||b.fecha||'')||(a.nombre||'').localeCompare(b.nombre||'');
 function tPlan(t){
  const ms=all('m').filter(m=>m.team===t.id).sort(byDate);
- return `<div class="bar"><span class="mut">Mesociclos → microciclos → sesiones de entrenamiento con ejercicios dibujados en la pizarra.</span><span class="sp"></span><button class="btn" data-a="newM">+ Mesociclo</button></div>
+const loose=all('s').filter(x=>x.team===t.id&&!get(x.micro)).sort(byDate);
+ return (loose.length?`<article class="meso"><header><div><h3 style="margin:0">Sesiones del calendario</h3><div class="mut" style="font-size:14px">Creadas desde Metodología, sin mesociclo</div></div></header><div class="micro"><div class="sess">${loose.map(s=>`<button data-a="openS" data-id="${esc(s.id)}"><b>${esc(s.nombre)}</b><small>${fmtD(s.fecha)}</small></button>`).join('')}</div></div></article>`:'')+`<div class="bar"><span class="mut">Mesociclos → microciclos → sesiones de entrenamiento con ejercicios dibujados en la pizarra.</span><span class="sp"></span><button class="btn" data-a="newM">+ Mesociclo</button></div>
  ${ms.length?ms.map(m=>{const us=all('u').filter(u=>u.meso===m.id).sort(byDate);return `<article class="meso"><header><div><h3 style="margin:0">${esc(m.nombre)}</h3><div class="mut" style="font-size:14px">${fmtD(m.inicio)}${m.fin?' – '+fmtD(m.fin):''}${m.obj?' · '+esc(m.obj):''}</div></div><button class="btn2" data-a="newU" data-id="${esc(m.id)}">+ Microciclo</button><button class="btn3" data-a="editM" data-id="${esc(m.id)}">Editar</button><button class="btn3 red" data-a="delM" data-id="${esc(m.id)}">Borrar</button></header>
  ${us.length?us.map(u=>{const ss=all('s').filter(s=>s.micro===u.id).sort(byDate);return `<div class="micro"><div class="mh"><div><b>${esc(u.nombre)}</b> <span class="mut" style="font-size:14px">${fmtD(u.inicio)}${u.fin?' – '+fmtD(u.fin):''}${u.obj?' · '+esc(u.obj):''}</span></div><button class="btn2" data-a="newS" data-id="${esc(u.id)}">+ Sesión</button><button class="btn3" data-a="editU" data-id="${esc(u.id)}">Editar</button><button class="btn3 red" data-a="delU" data-id="${esc(u.id)}">Borrar</button></div>
  <div class="sess">${ss.map(s=>{const n=all('e').filter(e=>e.ses===s.id).length;return `<button data-a="openS" data-id="${esc(s.id)}"><b>${esc(s.nombre)}</b><small>${fmtD(s.fecha)} · ${n} ejercicio${n===1?'':'s'}</small></button>`}).join('')||'<span class="mut" style="font-size:14px">Sin sesiones todavía.</span>'}</div></div>`}).join(''):'<div class="micro mut">Añade el primer microciclo de este mesociclo.</div>'}</article>`}).join(''):'<div class="empty"><p>Crea un mesociclo (por ejemplo, «Pretemporada» o «Bloque 1») para empezar a planificar.</p></div>'}`;
@@ -571,10 +593,11 @@ function sessionForm(id,micro){
  <label>Duración (min)<input id="sD" type="number" min="0" value="${esc(s.dur)}"></label>
  <label>Lugar<input id="sL" value="${esc(s.lugar)}"></label>
  <label>Objetivo principal<input id="sO" value="${esc(s.obj)}"></label></div>
+ <h3>Principios y subprincipios que se trabajan</h3>${prPicker(new Set(s.pr||[]))}
  <label style="margin-top:12px">Material<input id="sM" value="${esc(s.mat)}" placeholder="Balones, conos, petos…"></label>
  <label style="margin-top:12px">Notas<textarea id="sT">${esc(s.notas)}</textarea></label>`,{onOk:()=>{
   const n=$('#sN').value.trim();if(!n){toast('Ponle un nombre a la sesión');return false}
-  Object.assign(s,{nombre:n,fecha:$('#sF').value,hora:$('#sH').value,dur:$('#sD').value,lugar:$('#sL').value.trim(),obj:$('#sO').value.trim(),mat:$('#sM').value.trim(),notas:$('#sT').value});
+  s.pr=pickedPr(document.querySelector('.ov:last-child'));Object.assign(s,{nombre:n,fecha:$('#sF').value,hora:$('#sH').value,dur:$('#sD').value,lugar:$('#sL').value.trim(),obj:$('#sO').value.trim(),mat:$('#sM').value.trim(),notas:$('#sT').value});
   put(s);if(!id){st.ses=s.id;render()}
  }});
 }
@@ -582,7 +605,7 @@ const exOf=sid=>all('e').filter(e=>e.ses===sid).sort((a,b)=>(a.o||0)-(b.o||0));
 function vSession(){
  const s=get(st.ses),t=get(s.team),u=get(s.micro),m=u&&get(u.meso),ex=exOf(s.id),tot=ex.reduce((a,e)=>a+(+e.dur||0),0);
  main.innerHTML=`<section class="wrap">
- <button class="back" data-a="backT">← ${esc(t?.nombre||'Equipo')} · planificación</button>
+ <button class="back" data-a="backT">← ${st.from==='met'?'Metodología · calendario':esc(t?.nombre||'Equipo')+' · planificación'}</button>
  <div class="head"><h1>${esc(s.nombre)}</h1><span style="flex:1"></span><button class="btn2" data-a="editS">Editar datos</button><button class="btn3 red" data-a="delS">Eliminar sesión</button><button class="btn" data-a="pdf">Descargar PDF</button></div>
  <div class="sumbox">
   <div><span>Fecha</span><b>${fmtD(s.fecha)||'—'}${s.hora?' · '+esc(s.hora):''}</b></div>
@@ -590,6 +613,7 @@ function vSession(){
   <div><span>Tiempo de ejercicios</span><b>${tot} / ${esc(s.dur||'—')} min</b></div>
   <div><span>Objetivo</span><b style="font-size:19px">${esc(s.obj||'—')}</b></div>
  </div>
+ ${(s.pr||[]).length?`<div style="margin-bottom:14px"><b>Contenidos:</b><div class="pchips">${s.pr.map(prChip).join('')}</div></div>`:''}
  ${s.mat||s.notas||s.lugar?`<p>${s.lugar?`<b>Lugar:</b> ${esc(s.lugar)}<br>`:''}${s.mat?`<b>Material:</b> ${esc(s.mat)}<br>`:''}${s.notas?`<span class="desc">${esc(s.notas)}</span>`:''}</p>`:''}
  <div class="bar"><h2 style="margin-right:auto">Ejercicios</h2><button class="btn2" data-a="exFromLib">Usar una pizarra guardada</button><button class="btn" data-a="newEx">+ Nuevo ejercicio</button></div>
  ${ex.length?ex.map((e,i)=>`<article class="ex"><div>${e.board?`<button data-a="exBoard" data-id="${esc(e.id)}" style="border:0;padding:0;background:none;width:100%" aria-label="Editar pizarra">${boardSVG(e.board,640,'thumb')}</button>`:`<button class="btn2" data-a="exBoard" data-id="${esc(e.id)}" style="width:100%;min-height:150px">Dibujar en la pizarra</button>`}</div>
@@ -754,6 +778,100 @@ async function ropaPdf(){
  doc.setFont('helvetica','bold');doc.setFontSize(12);doc.text('Detalle por persona',M,y);y+=6;doc.setFont('helvetica','normal');doc.setFontSize(9.5);
  L.sort((p,q)=>who(p.x).localeCompare(who(q.x))||fullName(p.x).localeCompare(fullName(q.x))).forEach(l=>{if(y>285){doc.addPage();y=18}doc.text(`${fullName(l.x)} (${who(l.x)})`,M,y);doc.text(`${l.pr} · talla ${l.o.t||'—'} · ${l.o.q||1} ud.`,PW-M,y,{align:'right'});y+=5});
  await saveFile(`Pedido de ropa ${today()}.pdf`,doc.output('blob'));
+}
+
+/* ---------- METODOLOGÍA ---------- */
+const PCAT=[['to','Principios tácticos ofensivos','#fb8c00'],['td','Principios tácticos defensivos','#1e88e5'],['eo','Principios técnicos ofensivos','#43a047'],['ed','Principios técnicos defensivos','#8e24aa']];
+const pcol=c=>(PCAT.find(x=>x[0]===c)||[])[2]||'#666';
+const prOf=(cat,parent='')=>all('pr').filter(p=>p.cat===cat&&(p.parent||'')===parent).sort((a,b)=>(a.o||0)-(b.o||0)||a.nombre.localeCompare(b.nombre));
+const prLbl=p=>{if(!p)return '';const par=p.parent&&get(p.parent);return par?`${par.nombre} · ${p.nombre}`:p.nombre};
+const prChip=id=>{const p=get(id);if(!p)return '';return `<span class="pchip" style="--pc:${pcol(p.cat)}">${esc(prLbl(p))}</span>`};
+const PR_BASE={to:[['Conservación del balón',['Apoyos','Desmarques de apoyo','Amplitud y profundidad','Cambio de orientación']],['Progresión',['Desmarques de ruptura','Pared','Tercer hombre','Conducción para fijar']],['Finalización',['Ataque al espacio','Centros y remates','Llegada de segunda línea']],['Transición defensa-ataque',['Contraataque','Salida tras robo']]],
+ td:[['Presión',['Presión tras pérdida','Orientación de la presión','Basculaciones']],['Repliegue',['Repliegue intensivo','Balance defensivo']],['Defensa zonal',['Cobertura','Permuta','Vigilancias']],['Temporización',[]],['Transición ataque-defensa',['Reorganización defensiva']]],
+ eo:[['Pase',['Pase corto','Pase largo','Pase al espacio']],['Control',['Control orientado','Control con distintas superficies']],['Conducción',[]],['Regate',[]],['Tiro',[]],['Golpeo de cabeza',[]]],
+ ed:[['Entrada',['Entrada frontal','Entrada lateral']],['Interceptación',[]],['Despeje',[]],['Carga',[]],['Marcaje',[]],['Juego aéreo defensivo',[]]]};
+function loadPrBase(){const items=[];Object.entries(PR_BASE).forEach(([cat,list])=>list.forEach(([n,subs],i)=>{const p={k:'pr',id:uid('pr'),cat,nombre:n,parent:'',o:i};items.push(p);subs.forEach((sn,j)=>items.push({k:'pr',id:uid('pr'),cat,nombre:sn,parent:p.id,o:j}))}));put(...items);toast('Principios base cargados')}
+function vMet(){
+ st.mtab=st.mtab||'cal';
+ main.innerHTML=`<section class="wrap"><div class="head"><h1>Metodología</h1><p class="mut">Principios del modelo de juego y calendario de contenidos</p></div>
+ <div class="tabs">${[['cal','Calendario'],['pr','Principios y subprincipios']].map(([k,l])=>`<button data-a="mtab" data-t="${k}" class="${st.mtab===k?'on':''}">${l}</button>`).join('')}</div><div id="mbody"></div></section>`;
+ if(st.mtab==='pr')mPrinc();else mCal();
+}
+function mPrinc(){
+ const n=all('pr').length;
+ $('#mbody').innerHTML=`${!n?`<div class="empty"><h2>Aún no hay principios</h2><p>Crea los principios de vuestro modelo de juego, o carga una base para empezar y adaptarla.</p>${isDir()?'<button class="btn" data-a="prBase">Cargar principios base</button>':''}</div>`:''}
+ <div class="pgrid">${PCAT.map(([c,l,col])=>`<section class="pcat" style="--pc:${col}"><header><h3>${l}</h3></header>
+ ${prOf(c).map(p=>`<div class="prow2"><div class="pmain"><b>${esc(p.nombre)}</b><span class="pacts"><button class="btn3" data-a="prSub" data-id="${esc(p.id)}" title="Añadir subprincipio">+ Sub</button><button class="btn3" data-a="prEdit" data-id="${esc(p.id)}">Editar</button><button class="btn3 red" data-a="prDel" data-id="${esc(p.id)}" aria-label="Eliminar">✕</button></span></div>
+ ${prOf(c,p.id).map(sp=>`<div class="psub"><span>${esc(sp.nombre)}</span><span class="pacts"><button class="btn3" data-a="prEdit" data-id="${esc(sp.id)}">Editar</button><button class="btn3 red" data-a="prDel" data-id="${esc(sp.id)}" aria-label="Eliminar">✕</button></span></div>`).join('')}</div>`).join('')||'<p class="mut" style="padding:0 14px">Sin principios.</p>'}
+ <form class="padd" data-cat="${c}"><input placeholder="Nuevo principio…" aria-label="Nuevo principio"><button class="btn2">Añadir</button></form></section>`).join('')}</div>`;
+ $('#mbody').querySelectorAll('.padd').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector('input').value.trim();if(!v)return;put({k:'pr',id:uid('pr'),cat:f.dataset.cat,nombre:v,parent:'',o:prOf(f.dataset.cat).length})});
+}
+function prForm(id,parent){
+ const p=id?clone(get(id)):{k:'pr',id:uid('pr'),cat:get(parent).cat,parent,o:prOf(get(parent).cat,parent).length};
+ modal(id?(p.parent?'Editar subprincipio':'Editar principio'):'Nuevo subprincipio de «'+get(parent).nombre+'»',`<label>Nombre<input id="pnN" value="${esc(p.nombre)}"></label><label style="margin-top:12px">Descripción y claves (opcional)<textarea id="pnD">${esc(p.desc)}</textarea></label>`,{onOk:()=>{const n=$('#pnN').value.trim();if(!n){toast('Escribe un nombre');return false}p.nombre=n;p.desc=$('#pnD').value;put(p)}});
+}
+const mondayOf=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+function mCal(){
+ const now=new Date();st.mMon=st.mMon||`${now.getFullYear()}-${pad(now.getMonth()+1)}`;
+ const [Y,M]=st.mMon.split('-').map(Number),first=new Date(Y,M-1,1,12),start=mondayOf(first),teams=all('t').sort((a,b)=>a.nombre.localeCompare(b.nombre));
+ if(st.mcT&&!get(st.mcT))st.mcT='';
+ const inT=x=>!st.mcT||x.team===st.mcT;
+ const cells=[];for(let i=0;i<42;i++){const d=new Date(start);d.setDate(start.getDate()+i);cells.push(d)}
+ const weeks=cells[35].getMonth()===M-1?6:5;
+ $('#mbody').innerHTML=`<div class="bar"><button class="btn2" data-a="mMon" data-d="-1" aria-label="Mes anterior">‹</button><b style="font:700 24px 'Barlow Condensed',sans-serif;min-width:170px;text-align:center">${cap(MESES[M-1])} ${Y}</b><button class="btn2" data-a="mMon" data-d="1" aria-label="Mes siguiente">›</button><button class="btn3" data-a="mMon" data-d="0">Hoy</button>
+ <select id="mTsel2" aria-label="Equipo"><option value="">Todos los equipos</option>${teams.map(t=>`<option value="${esc(t.id)}" ${st.mcT===t.id?'selected':''}>${esc(t.nombre)}</option>`).join('')}</select><span class="sp"></span><button class="btn2" data-a="mPdf">PDF del mes</button></div>
+ ${!all('pr').length?'<p class="banner" style="border-radius:10px">Primero crea los principios en la pestaña «Principios y subprincipios».</p>':''}
+ <div class="legend">${PCAT.map(([,l,c])=>`<span><span class="tdot" style="background:${c}"></span>${l.replace('Principios ','')}</span>`).join('')}</div>
+ <div class="scroll"><div class="cal"><div class="cal-h">${['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'].map(d=>`<div>${d}</div>`).join('')}</div><div class="cal-g">${cells.slice(0,weeks*7).map(d=>{const f=ymd(d),mc=all('mc').filter(x=>x.fecha===f&&inT(x)),ss=all('s').filter(x=>x.fecha===f&&inT(x));
+  return `<button class="cday ${d.getMonth()!==M-1?'out':''} ${f===today()?'today':''}" data-a="mDay" data-f="${f}"><span class="dn">${d.getDate()}</span>${mc.map(x=>`${!st.mcT?`<small class="ct">${esc(teamName(x.team))}</small>`:''}${(x.pr||[]).map(prChip).join('')}`).join('')}${ss.map(s=>`<span class="schip">${esc(s.nombre)}${!st.mcT?' · '+esc(teamName(s.team)):''}</span>`).join('')}</button>`}).join('')}</div></div></div>`;
+ $('#mTsel2').onchange=e=>{st.mcT=e.target.value;mCal()};
+}
+function prPicker(sel){
+ return `<div class="ppick">${PCAT.map(([c,l,col])=>`<details ${prOf(c).some(p=>sel.has(p.id)||prOf(c,p.id).some(s=>sel.has(s.id)))?'open':''} style="--pc:${col}"><summary>${l}</summary>${prOf(c).map(p=>`<label class="chk"><input type="checkbox" data-pr="${esc(p.id)}" ${sel.has(p.id)?'checked':''}> <b>${esc(p.nombre)}</b></label>${prOf(c,p.id).map(s=>`<label class="chk" style="margin-left:28px"><input type="checkbox" data-pr="${esc(s.id)}" ${sel.has(s.id)?'checked':''}> ${esc(s.nombre)}</label>`).join('')}`).join('')||'<p class="mut">Sin principios.</p>'}</details>`).join('')}</div>`;
+}
+const pickedPr=root=>[...root.querySelectorAll('[data-pr]:checked')].map(x=>x.dataset.pr);
+function dayModal(f){
+ const teams=all('t').sort((a,b)=>a.nombre.localeCompare(b.nombre));if(!teams.length)return toast('Crea primero un equipo');
+ let tid=st.mcT||teams[0].id;
+ const w=modal(cap(dayLbl(f)),`<label>Equipo<select id="dmT">${teams.map(t=>`<option value="${esc(t.id)}" ${t.id===tid?'selected':''}>${esc(t.nombre)}</option>`).join('')}</select></label><div id="dmB"></div>`,{wide:1,ok:'Guardar contenidos',onOk:()=>{
+  const ids=pickedPr(w),ex=all('mc').find(x=>x.team===tid&&x.fecha===f),nota=$('#dmN').value.trim();
+  if(!ids.length&&!nota){if(ex)del(ex.id);return}
+  put({...(ex?clone(ex):{k:'mc',id:uid('mc'),team:tid,fecha:f}),pr:ids,nota});toast('Contenidos guardados');
+ }});
+ const draw=()=>{const ex=all('mc').find(x=>x.team===tid&&x.fecha===f),ss=all('s').filter(s=>s.team===tid&&s.fecha===f);
+  $('#dmB').innerHTML=`<h3>Sesiones de este día</h3>${ss.length?ss.map(s=>`<div class="les"><div><b>${esc(s.nombre)}</b><br><span class="mut" style="font-size:14px">${esc(s.hora||'')} ${exOf(s.id).length} ejercicios</span></div><button class="btn2" data-x="extra" data-ses="${esc(s.id)}">Abrir</button><button class="btn2" data-x="extra" data-pdf="${esc(s.id)}">PDF</button></div>`).join(''):'<p class="mut" style="margin:0 0 8px">No hay sesiones.</p>'}
+  <button class="btn" type="button" data-x="extra" data-new="1">+ Crear sesión de entrenamiento</button>
+  <h3>Principios y subprincipios a trabajar</h3>${prPicker(new Set(ex?.pr||[]))}
+  <label style="margin-top:12px">Notas<input id="dmN" value="${esc(ex?.nota)}"></label>`};
+ draw();$('#dmT').onchange=e=>{tid=e.target.value;draw()};
+ w.addEventListener('click',e=>{const b=e.target.closest('[data-x=extra]');if(!b)return;
+  if(b.dataset.ses){closeModal();openSes(b.dataset.ses)}
+  else if(b.dataset.pdf){closeModal();openSes(b.dataset.pdf);setTimeout(sessionPDF,60)}
+  else if(b.dataset.new){const ids=pickedPr(w);closeModal();const t=get(tid);const n=all('s').filter(s=>s.team===tid).length+1;
+   const s={k:'s',id:uid('s'),team:tid,micro:'',fecha:f,dur:90,nombre:`Sesión ${n}${ids[0]?' · '+get(ids[0]).nombre:''}`,pr:ids};put(s);openSes(s.id);setTimeout(()=>sessionForm(s.id),50)}});
+}
+function openSes(id){const s=get(id);if(!s)return;st.view='eq';st.team=s.team;st.ses=id;st.from='met';render();scrollTo(0,0)}
+async function monthPDF(){
+ const [Y,M]=st.mMon.split('-').map(Number),c=cfg(),pre=`${Y}-${pad(M)}`,inT=x=>!st.mcT||x.team===st.mcT;
+ const days=[...new Set([...all('mc'),...all('s')].filter(x=>(x.fecha||'').startsWith(pre)&&inT(x)).map(x=>x.fecha))].sort();
+ if(!days.length)return toast('No hay contenidos en este mes');
+ try{await loadJsPDF()}catch(e){return toast(e.message)}
+ const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'}),PW=210,M0=14,hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ doc.setFillColor(11,61,36);doc.rect(0,0,PW,28,'F');doc.setTextColor(255);doc.setFont('helvetica','bold');doc.setFontSize(19);doc.text(`Calendario de contenidos · ${cap(MESES[M-1])} ${Y}`,M0,15);doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text(`${c.club}${st.mcT?' · '+teamName(st.mcT):' · Todos los equipos'}`,M0,22);
+ let y=38;doc.setTextColor(20);
+ days.forEach(f=>{const mc=all('mc').filter(x=>x.fecha===f&&inT(x)),ss=all('s').filter(x=>x.fecha===f&&inT(x));
+  if(y>265){doc.addPage();y=18}
+  doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(11,61,36);doc.text(cap(dayLbl(f)),M0,y);y+=6;doc.setTextColor(20);doc.setFontSize(10);
+  const teamsDay=[...new Set([...mc,...ss].map(x=>x.team))];
+  teamsDay.forEach(t=>{const m=mc.find(x=>x.team===t);
+   if(y>280){doc.addPage();y=18}
+   doc.setFont('helvetica','bold');doc.text(teamName(t),M0+2,y);doc.setFont('helvetica','normal');let x0=M0+40;
+   (m?.pr||[]).map(get).filter(Boolean).forEach(p=>{const lines=doc.splitTextToSize(prLbl(p),PW-M0-x0-6);doc.setFillColor(...hx(pcol(p.cat)));doc.circle(x0+1.2,y-1.2,1.2,'F');doc.text(lines,x0+4,y);y+=lines.length*4.6});
+   if(m?.nota){const l=doc.splitTextToSize('Notas: '+m.nota,PW-M0-x0);doc.text(l,x0,y);y+=l.length*4.6}
+   ss.filter(s=>s.team===t).forEach(s=>{doc.setFont('helvetica','italic');doc.text(`Sesión: ${s.nombre}${s.hora?' · '+s.hora:''}`,x0,y);doc.setFont('helvetica','normal');y+=4.6});
+   if(!(m?.pr||[]).length&&!m?.nota&&!ss.some(s=>s.team===t))y+=4.6;y+=2});
+  y+=3});
+ await saveFile(`Contenidos ${cap(MESES[M-1])} ${Y}.pdf`,doc.output('blob'));
 }
 
 /* ---------- PARTIDOS ---------- */
@@ -1282,7 +1400,7 @@ async function sessionPDF(){
  doc.setFontSize(11);doc.text(`${fmtD(s.fecha)}${s.hora?'  '+s.hora:''}`,PW-M,21,{align:'right'});
  const tot=ex.reduce((a,e)=>a+(+e.dur||0),0);doc.text(`${tot} min de ejercicios${s.dur?' / '+s.dur+' min':''}`,PW-M,28,{align:'right'});
  let y=42;doc.setTextColor(20);
- const info=[['Mesociclo',m?.nombre],['Microciclo',u?.nombre],['Objetivo',s.obj],['Lugar',s.lugar],['Material',s.mat],['Notas',s.notas]].filter(r=>r[1]);
+ const info=[['Mesociclo',m?.nombre],['Microciclo',u?.nombre],['Contenidos',(s.pr||[]).map(get).filter(Boolean).map(prLbl).join('; ')],['Objetivo',s.obj],['Lugar',s.lugar],['Material',s.mat],['Notas',s.notas]].filter(r=>r[1]);
  doc.setFontSize(10);
  info.forEach(([k,v])=>{const lines=doc.splitTextToSize(String(v),PW-2*M-28);doc.setFont('helvetica','bold');doc.text(k,M,y);doc.setFont('helvetica','normal');doc.text(lines,M+28,y);y+=lines.length*4.6+1.5});
  y+=3;
@@ -1342,7 +1460,7 @@ function sysBoard(f,a,bS){const F=FIELDS[f],b={f,o:'v',items:[]};const add=(sys,
 
 /* ---------- acciones ---------- */
 const A={
- go:d=>{st.view=d.v;if(d.v==='eq'){st.team=null;st.ses=null}render();scrollTo(0,0)},
+ go:d=>{st.view=d.v;st.from='';if(d.v==='eq'){st.team=null;st.ses=null}render();scrollTo(0,0)},
  settings:settingsModal,useLocal:startLocal,sample:loadSample,
  newP:d=>openPlayer(null,d.team),editP:d=>openPlayer(d.id),
  delP:async d=>{const p=get(d.id);if(await askConfirm(`¿Eliminar la ficha de ${fullName(p)}? Esta acción no se puede deshacer.`)){closeModal();del(d.id)}},
@@ -1361,15 +1479,19 @@ const A={
  newM:()=>cycleForm('m'),editM:d=>cycleForm('m',d.id),newU:d=>cycleForm('u',null,d.id),editU:d=>cycleForm('u',d.id),
  delM:async d=>{if(!await askConfirm('¿Borrar este mesociclo con todos sus microciclos, sesiones y ejercicios?'))return;closeModal();const us=all('u').filter(u=>u.meso===d.id).map(u=>u.id),ss=all('s').filter(s=>us.includes(s.micro)).map(s=>s.id),es=all('e').filter(e=>ss.includes(e.ses)).map(e=>e.id);del(d.id,...us,...ss,...es)},
  delU:async d=>{if(!await askConfirm('¿Borrar este microciclo con sus sesiones y ejercicios?'))return;closeModal();const ss=all('s').filter(s=>s.micro===d.id).map(s=>s.id),es=all('e').filter(e=>ss.includes(e.ses)).map(e=>e.id);del(d.id,...ss,...es)},
- newS:d=>sessionForm(null,d.id),openS:d=>{st.ses=d.id;render();scrollTo(0,0)},editS:()=>sessionForm(st.ses),
+ newS:d=>sessionForm(null,d.id),openS:d=>{st.ses=d.id;st.from='';render();scrollTo(0,0)},editS:()=>sessionForm(st.ses),
  delS:async()=>{if(!await askConfirm('¿Eliminar esta sesión y sus ejercicios?'))return;closeModal();const id=st.ses;st.ses=null;del(id,...exOf(id).map(e=>e.id))},
- backT:()=>{st.ses=null;st.tab='plan';render()},
+ backT:()=>{st.ses=null;if(st.from==='met'){st.from='';st.view='met';st.mtab='cal'}else st.tab='plan';render()},
  newEx:()=>exForm(),editEx:d=>exForm(d.id),exBoard:d=>editExBoard(d.id),
  delEx:async d=>{if(await askConfirm('¿Eliminar este ejercicio?')){closeModal();del(d.id)}},
  mvEx:d=>{const ex=exOf(st.ses),i=ex.findIndex(e=>e.id===d.id),j=i+ +d.d;if(j<0||j>=ex.length)return;const a=ex.map((e,k)=>({...clone(e),o:k}));[a[i].o,a[j].o]=[a[j].o,a[i].o];put(a[i],a[j])},
  exFromLib:()=>{const bs=all('b');if(!bs.length)return toast('No tienes pizarras guardadas todavía');const s=get(st.ses);
   modal('Elegir pizarra guardada',`<div class="cards">${bs.map(b=>`<button class="card" data-x="extra" data-bid="${esc(b.id)}" style="padding:8px">${boardSVG(b.board,400,'thumb')}<b style="padding:6px 4px">${esc(b.nombre)}</b></button>`).join('')}</div>`,{wide:1,onExtra:e=>{const id=e.target.closest('[data-bid]').dataset.bid,b=get(id);closeModal();const ne={k:'e',id:uid('e'),ses:s.id,team:s.team,o:exOf(s.id).length,titulo:b.nombre||'Ejercicio',board:clone(b.board)};put(ne);setTimeout(()=>exForm(ne.id),0)}})},
  pdf:sessionPDF,
+ mtab:d=>{st.mtab=d.t;render()},prBase:loadPrBase,prSub:d=>prForm(null,d.id),prEdit:d=>prForm(d.id),
+ prDel:async d=>{const p=get(d.id),subs=all('pr').filter(x=>x.parent===p.id);if(!await askConfirm(`¿Eliminar «${p.nombre}»${subs.length?` y sus ${subs.length} subprincipios`:''}?`))return;closeModal();del(p.id,...subs.map(x=>x.id))},
+ mMon:d=>{if(+d.d===0){const n=new Date();st.mMon=`${n.getFullYear()}-${pad(n.getMonth()+1)}`}else{const [y,m]=st.mMon.split('-').map(Number),x=new Date(y,m-1+ +d.d,1);st.mMon=`${x.getFullYear()}-${pad(x.getMonth()+1)}`}mCal()},
+ mDay:d=>dayModal(d.f),mPdf:monthPDF,
  impG:importModal,drvG:driveModal,
  newG:d=>matchForm(null,d.team),editG:d=>matchForm(d.id),
  delG:async d=>{if(await askConfirm('¿Borrar este partido?')){closeModal();del(d.id)}},
